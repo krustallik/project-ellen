@@ -1,0 +1,48 @@
+#
+# A fatal error has been detected by the Java Runtime Environment:
+#
+#  EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x00007ffc92e8b386, pid=21200, tid=1868
+#
+# JRE version: OpenJDK Runtime Environment Zulu13.54+17-CA (13.0.14+5) (build 13.0.14+5-MTS)
+# Java VM: OpenJDK 64-Bit Server VM Zulu13.54+17-CA (13.0.14+5-MTS, mixed mode, sharing, tiered, compressed oops, g1 gc, windows-amd64)
+# Problematic frame:
+# C  [igxelpicd64.dll+0x23b386]
+#
+# No core dump will be written. Minidumps are not enabled by default on client versions of Windows
+#
+# If you would like to submit a bug report, please visit:
+#   http://www.azul.com/support/
+# The crash happened outside the Java Virtual Machine in native code.
+# See problematic frame for where to report the bug.
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -agentlib:jdwp=transport=dt_socket,server=n,suspend=y,address=127.0.0.1:56640 -Dfile.encoding=windows-1250 -Duser.country=UA -Duser.language=uk -Duser.variant sk.tuke.kpi.gamelib.framework.Main
+
+Host: 11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz, 16 cores, 31G,  Windows 11 , 64 bit Build 26100 (10.0.26100.1620)
+Time: Wed Oct  2 14:40:46 2024 ?????????? ?????? (????) elapsed time: 113.175445 seconds (0d 0h 1m 53s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x000002294d95f000):  JavaThread "JDWP Transport Listener: dt_socket" daemon [_thread_in_native, id=1868, stack(0x0000009570700000,0x0000009570800000)]
+
+Stack: [0x0000009570700000,0x0000009570800000],  sp=0x00000095707fe5d0,  free space=1017k
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+C  [igxelpicd64.dll+0x23b386]
+
+
+siginfo: EXCEPTION_ACCESS_VIOLATION (0xc0000005), reading address 0x0000000000035468
+
+
+Register to memory mapping:
+
+RIP=0x00007ffc92e8b386 igxelpicd64.dll
+RAX=0x000002294f1d6f40 points into unknown readable memory: 41 ea c8 00 00 00 00 00
+RBX=0x000002294ee63130 points into unknown readable memory: ff ff ff ff ff ff ff ff
+RCX=0x0 is NULL
+RDX=0x0 is NULL
+RSP=0x00000095707fe5d0 is pointing into the stack for thread: 0x000002294d95f000
+RBP=0x0 is NULL
+RSI=0x000002294f1d6e40 points into unknown readable memory: 50 b5 fa 4e 29 02 00 00
+RDI=
