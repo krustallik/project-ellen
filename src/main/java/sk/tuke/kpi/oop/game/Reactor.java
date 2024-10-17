@@ -1,7 +1,12 @@
 package sk.tuke.kpi.oop.game;
 
+import org.jetbrains.annotations.NotNull;
+import sk.tuke.kpi.gamelib.Scene;
 import sk.tuke.kpi.gamelib.framework.AbstractActor;
 import sk.tuke.kpi.gamelib.graphics.Animation;
+import sk.tuke.kpi.oop.game.actions.PerpetualReactorHeating;
+import sk.tuke.kpi.oop.game.tools.FireExtinguisher;
+import sk.tuke.kpi.oop.game.tools.Hammer;
 
 public class Reactor extends AbstractActor {
 
@@ -27,7 +32,12 @@ public class Reactor extends AbstractActor {
     private boolean isReactorOn;
 
 
+    @Override
+    public void addedToScene(@NotNull Scene scene) {
+        super.addedToScene(scene);
 
+        new PerpetualReactorHeating(1).scheduleFor(this);
+    }
 
     public int getTemperature() {
         return temperature;
@@ -86,13 +96,16 @@ public class Reactor extends AbstractActor {
 
 
     public void decreaseTemperature(int decrement){
-        if(damage < 100 && decrement >0 && isReactorOn) {
+        if(damage < 100 && decrement >0 && isReactorOn && temperature>0) {
             if (damage < 50) {
                 temperature -= decrement;
             } else if (damage < 100) {
                 temperature -= decrement / 2;
             }
             updateAnimation(temperature);
+        }
+        if(temperature<0){
+            temperature=0; //abz nestalo sa nieco hranicne ako -1
         }
     }
 
