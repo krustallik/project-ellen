@@ -1,7 +1,7 @@
 package sk.tuke.kpi.oop.game.tools;
 
+import sk.tuke.kpi.gamelib.Actor;
 import sk.tuke.kpi.gamelib.graphics.Animation;
-import sk.tuke.kpi.oop.game.tools.BreakableTool;
 
 public class FireExtinguisher extends BreakableTool {
 
@@ -11,8 +11,8 @@ public class FireExtinguisher extends BreakableTool {
     }
 
     @Override
-    public void use() {
-        super.use();
+    public void useWith(Actor actor) {
+        super.useWith(actor);
     }
 }
 

@@ -1,7 +1,7 @@
 package sk.tuke.kpi.oop.game.tools;
 
+import sk.tuke.kpi.gamelib.Actor;
 import sk.tuke.kpi.gamelib.graphics.Animation;
-import sk.tuke.kpi.oop.game.tools.BreakableTool;
 
 public class Mjolnir extends Hammer {
 
@@ -11,7 +11,7 @@ public class Mjolnir extends Hammer {
         setAnimation(new Animation("sprites/hammer.png"));
     }
     @Override
-    public void use() {
-        super.use();
+    public void useWith(Actor actor) {
+        super.useWith(actor);
     }
 }

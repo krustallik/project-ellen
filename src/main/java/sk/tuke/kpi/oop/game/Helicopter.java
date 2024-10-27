@@ -13,7 +13,7 @@ public class Helicopter extends AbstractActor {
         this.player = player;
         setAnimation(new Animation("sprites/heli.png",64,64,0.2f, Animation.PlayMode.LOOP_PINGPONG));
     }
-    Player player;
+    private Player player;
 
     public void searchAndDestroy() {
         int playerCoordinateX;

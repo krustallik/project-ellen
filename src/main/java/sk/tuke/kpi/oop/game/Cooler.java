@@ -7,8 +7,8 @@ import sk.tuke.kpi.gamelib.framework.AbstractActor;
 import sk.tuke.kpi.gamelib.framework.actions.Loop;
 import sk.tuke.kpi.gamelib.graphics.Animation;
 
-public class Cooler extends AbstractActor {
-    private boolean isCoolerOn;
+public class Cooler extends Switchable {
+
     public  Cooler( Reactor reactor){
         this.reactor = reactor;
         animation = new Animation("sprites/fan.png",  32,32, 0.2f,Animation.PlayMode.LOOP_PINGPONG);
@@ -16,24 +16,25 @@ public class Cooler extends AbstractActor {
         this.turnOn();
     }
 
-    Reactor reactor;
-    Animation animation;
-
+    protected Reactor reactor;
+    private Animation animation;
+    @Override
     public void turnOn(){
-        isCoolerOn = true;
+        isSwitchedOn = true;
         animation.play();
     }
+    @Override
     public void turnOff(){
-        isCoolerOn = false;
+        isSwitchedOn = false;
         animation.stop();
     }
-
+    @Override
     public boolean isOn(){
-        return isCoolerOn;
+        return isSwitchedOn;
     }
 
     protected void coolReactor(){
-        if(isCoolerOn) {
+        if(isSwitchedOn) {
             reactor.decreaseTemperature(1);
         }
     }

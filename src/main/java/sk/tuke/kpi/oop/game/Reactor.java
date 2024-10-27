@@ -2,34 +2,38 @@ package sk.tuke.kpi.oop.game;
 
 import org.jetbrains.annotations.NotNull;
 import sk.tuke.kpi.gamelib.Scene;
-import sk.tuke.kpi.gamelib.framework.AbstractActor;
 import sk.tuke.kpi.gamelib.graphics.Animation;
 import sk.tuke.kpi.oop.game.actions.PerpetualReactorHeating;
+import sk.tuke.kpi.oop.game.tools.BreakableTool;
 import sk.tuke.kpi.oop.game.tools.FireExtinguisher;
 import sk.tuke.kpi.oop.game.tools.Hammer;
 
-public class Reactor extends AbstractActor {
+import java.util.HashSet;
+import java.util.Set;
+
+public class Reactor extends Switchable implements Repairable  {
 
     public Reactor(){
         this.temperature = 0;
         this.damage = 0;
-        this.isReactorOn = false;
+        this.isSwitchedOn = false;
         this.reactor_extinguished = new Animation("sprites/reactor_extinguished");
         this.offAnimation = new Animation("sprites/reactor.png");
         this.normalAnimation = new Animation("sprites/reactor_on.png", 80, 80, 0.1f, Animation.PlayMode.LOOP_PINGPONG);
         this.hotAnimation = new Animation("sprites/reactor_hot.png", 80, 80, 0.05f, Animation.PlayMode.LOOP_PINGPONG);
         this.brokenAnimation = new Animation("sprites/reactor_broken.png", 80, 80, 0.1f, Animation.PlayMode.LOOP_PINGPONG);
         updateAnimation(temperature);
+        devices = new HashSet<>();
     }
     private int temperature;
     private int damage;
-    private Light light;
+    private Set<EnergyConsumer> devices;
+
     private Animation normalAnimation;
     private Animation hotAnimation;
     private Animation brokenAnimation;
     private Animation offAnimation;
     private Animation reactor_extinguished;
-    private boolean isReactorOn;
 
 
     @Override
@@ -46,22 +50,29 @@ public class Reactor extends AbstractActor {
     public int getDamage() {
         return damage;
     }
-
-    public void turnOn(){
-        isReactorOn = true;
+    @Override
+    public void turnOn() {
+        isSwitchedOn = true;
+        for (EnergyConsumer device : devices) {
+            device.setPowered(true);
+        }
         updateAnimation(temperature);
     }
-    public void turnOff(){
-        isReactorOn = false;
+    @Override
+    public void turnOff() {
+        isSwitchedOn = false;
+        for (EnergyConsumer device : devices) {
+            device.setPowered(false);
+        }
         updateAnimation(temperature);
     }
-
-    public boolean isRunning(){
-        return isReactorOn;
+    @Override
+    public boolean isOn(){
+        return isSwitchedOn;
     }
 
     public void increaseTemperature(int increment) {
-        if(damage <100 && increment >0 && isReactorOn) {
+        if(damage <100 && increment >0 && isSwitchedOn) {
             if (damage == 0 && temperature < 2000) {
                 temperature += increment;
             } else if (damage < 33) {
@@ -83,9 +94,9 @@ public class Reactor extends AbstractActor {
             if (temperature >= 6000 || damage >= 100) {
                 temperature = 6000;
                 damage = 100;
-                isReactorOn = false;
-                if (light!=null) {
-                    light.setElectricityFlow(false);
+                isSwitchedOn = false;
+                for (EnergyConsumer device : devices) {
+                    device.setPowered(false);
                 }
             }
             //aby nebola teplota > 6000 a damage >100
@@ -96,7 +107,7 @@ public class Reactor extends AbstractActor {
 
 
     public void decreaseTemperature(int decrement){
-        if(damage < 100 && decrement >0 && isReactorOn && temperature>0) {
+        if(damage < 100 && decrement >0 && isSwitchedOn && temperature>0) {
             if (damage < 50) {
                 temperature -= decrement;
             } else if (damage < 100) {
@@ -109,9 +120,9 @@ public class Reactor extends AbstractActor {
         }
     }
 
-    public void repairWith(Hammer hammer){
-        if(hammer != null && damage > 0 && damage <100){
-            hammer.use();
+    @Override
+    public boolean repair(){
+        if(damage > 0 && damage <100){
             decreaseDamage();
 
             int newDamage = damage - 50;
@@ -122,7 +133,9 @@ public class Reactor extends AbstractActor {
             }
 
             updateAnimation(temperature);
+            return true;
         }
+        return false;
     }
 
     private void decreaseDamage(){
@@ -131,28 +144,33 @@ public class Reactor extends AbstractActor {
         if(damage<0){
             damage=0;
         }
-        // TODO add temperature decreasing
         updateAnimation(temperature);
     }
 
-    public void extinguishWith(FireExtinguisher fireExtinguisher){
-        fireExtinguisher.use();
-        temperature -=4000;
-        updateAnimation(temperature);
+    public boolean extinguish(FireExtinguisher fireExtinguisher){
+        if(damage == 100) {
+            fireExtinguisher.useWith(this);
+            temperature -= 4000;
+            updateAnimation(temperature);
+            return true;
+        }
+        else {
+            return false;
+        }
     }
 
     private void updateAnimation(int tempterature) {
-        if (isReactorOn && damage < 100) {
+        if (isSwitchedOn && damage < 100) {
             if (temperature <= 4000) {
                 setAnimation(normalAnimation);
             } else if (tempterature > 4000 && tempterature < 6000) {
                 setAnimation(hotAnimation);
             }
         }
-        else if(!isReactorOn && damage<100){
+        else if(!isSwitchedOn && damage<100){
             setAnimation(offAnimation);
         }
-        else if(damage==100 && !isReactorOn && tempterature == 6000) {
+        else if(damage==100 && !isSwitchedOn && tempterature == 6000) {
             setAnimation(brokenAnimation);
         }
         else {
@@ -160,14 +178,20 @@ public class Reactor extends AbstractActor {
         }
     }
 
-    public void addLight(Light light){
-        this.light = light;
-        this.light.setElectricityFlow(true);
+    public void addDevice(EnergyConsumer device) {
+        if (device != null) {
+            devices.add(device);
+            if (isSwitchedOn) {
+                device.setPowered(true);
+            }
+        }
     }
 
-    public void removeLight(){
-        this.light.setElectricityFlow(false);
-        this.light = null;
+    public void removeDevice(EnergyConsumer device) {
+        if (device != null && devices.contains(device)) {
+            device.setPowered(false);
+            devices.remove(device);
+        }
     }
 
 }
