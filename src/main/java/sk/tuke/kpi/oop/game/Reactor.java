@@ -4,9 +4,7 @@ import org.jetbrains.annotations.NotNull;
 import sk.tuke.kpi.gamelib.Scene;
 import sk.tuke.kpi.gamelib.graphics.Animation;
 import sk.tuke.kpi.oop.game.actions.PerpetualReactorHeating;
-import sk.tuke.kpi.oop.game.tools.BreakableTool;
 import sk.tuke.kpi.oop.game.tools.FireExtinguisher;
-import sk.tuke.kpi.oop.game.tools.Hammer;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -72,38 +70,44 @@ public class Reactor extends Switchable implements Repairable  {
     }
 
     public void increaseTemperature(int increment) {
-        if(damage <100 && increment >0 && isSwitchedOn) {
-            if (damage == 0 && temperature < 2000) {
-                temperature += increment;
-            } else if (damage < 33) {
-                temperature += increment;
-            }
-
-            if (damage >= 33 && damage <= 66) {
-                temperature += (int) Math.ceil(increment * 1.5);
-            } else if (damage > 66 && damage < 100) {
-                temperature += increment * 2;
-            }
-            //najprv pridame teplotu
-
-            if (temperature >= 2000 && temperature <= 6000 && damage < 100) {
-                damage = (int) Math.floor((temperature - 2000) * (100.0f / 4000.0f));
-            }
-            //potom pocitame novy damage
-
-            if (temperature >= 6000 || damage >= 100) {
-                temperature = 6000;
-                damage = 100;
-                isSwitchedOn = false;
-                for (EnergyConsumer device : devices) {
-                    device.setPowered(false);
-                }
-            }
-            //aby nebola teplota > 6000 a damage >100
-
+        if (damage < 100 && increment > 0 && isSwitchedOn) {
+            addTemperature(increment);
+            calculateDamage();
+            limitTemperatureAndDamage();
             updateAnimation(temperature);
         }
     }
+
+    private void addTemperature(int increment) {
+        if (damage == 0 && temperature < 2000) {
+            temperature += increment;
+        } else if (damage < 33) {
+            temperature += increment;
+        } else if (damage >= 33 && damage <= 66) {
+            temperature += (int) Math.ceil(increment * 1.5);
+        } else if (damage > 66 && damage < 100) {
+            temperature += increment * 2;
+        }
+    }
+
+    private void calculateDamage() {
+        if (temperature >= 2000 && temperature <= 6000 && damage < 100) {
+            damage = (int) Math.floor((temperature - 2000) * (100.0f / 4000.0f));
+        }
+    }
+
+    private void limitTemperatureAndDamage() {
+        if (temperature >= 6000 || damage >= 100) {
+            temperature = 6000;
+            damage = 100;
+            isSwitchedOn = false;
+            for (EnergyConsumer device : devices) {
+                device.setPowered(false);
+            }
+        }
+    }
+
+
 
 
     public void decreaseTemperature(int decrement){
@@ -159,24 +163,31 @@ public class Reactor extends Switchable implements Repairable  {
         }
     }
 
-    private void updateAnimation(int tempterature) {
+    private void updateAnimation(int temperature) {
         if (isSwitchedOn && damage < 100) {
-            if (temperature <= 4000) {
-                setAnimation(normalAnimation);
-            } else if (tempterature > 4000 && tempterature < 6000) {
-                setAnimation(hotAnimation);
-            }
-        }
-        else if(!isSwitchedOn && damage<100){
+            setAnimationBasedOnTemperature(temperature);
+        } else if (!isSwitchedOn && damage < 100) {
             setAnimation(offAnimation);
-        }
-        else if(damage==100 && !isSwitchedOn && tempterature == 6000) {
+        } else if (isFullyDamaged() && temperature == 6000) {
             setAnimation(brokenAnimation);
-        }
-        else {
+        } else {
             setAnimation(reactor_extinguished);
         }
     }
+
+    private void setAnimationBasedOnTemperature(int temperature) {
+        if (temperature <= 4000) {
+            setAnimation(normalAnimation);
+        } else if (temperature < 6000) {
+            setAnimation(hotAnimation);
+        }
+    }
+
+    private boolean isFullyDamaged() {
+        return damage == 100 && !isSwitchedOn;
+    }
+
+
 
     public void addDevice(EnergyConsumer device) {
         if (device != null) {

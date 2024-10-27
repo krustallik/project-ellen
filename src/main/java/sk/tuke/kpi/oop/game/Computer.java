@@ -50,6 +50,7 @@ public class Computer extends AbstractActor implements EnergyConsumer {
     @Override
     public void setPowered(boolean power) {
         isPowered = power;
+        updateAnimation();
     }
 
     private void updateAnimation(){

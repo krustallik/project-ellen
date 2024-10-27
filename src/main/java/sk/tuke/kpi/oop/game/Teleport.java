@@ -35,8 +35,8 @@ public class Teleport extends AbstractActor {
     }
 
     public void teleportPlayer(AbstractActor player) {
-        if (destination != null && player != null && !recentlyTeleported) {
-            if (isPlayerInTeleportArea(player)) {
+        if (destination != null && player != null && !recentlyTeleported && isPlayerInTeleportArea(player)) {
+
                 player.setPosition(
                     destination.getPosX() + destination.getWidth() / 2 - player.getWidth() / 2,
                     destination.getPosY() + destination.getHeight() / 2 - player.getHeight() / 2
@@ -44,7 +44,7 @@ public class Teleport extends AbstractActor {
 
                 recentlyTeleported = true;
                 destination.recentlyTeleported = true;
-            }
+
         }
     }
 

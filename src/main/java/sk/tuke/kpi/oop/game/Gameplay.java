@@ -6,9 +6,7 @@ import sk.tuke.kpi.gamelib.actions.ActionSequence;
 import sk.tuke.kpi.gamelib.actions.Invoke;
 import sk.tuke.kpi.gamelib.actions.Wait;
 import sk.tuke.kpi.gamelib.actions.When;
-import sk.tuke.kpi.gamelib.framework.Player;
 import sk.tuke.kpi.gamelib.framework.Scenario;
-import sk.tuke.kpi.gamelib.framework.actions.Loop;
 import sk.tuke.kpi.oop.game.tools.Hammer;
 
 public class Gameplay extends Scenario {
@@ -43,7 +41,7 @@ public class Gameplay extends Scenario {
         ).scheduleFor(reactor);
     }
 
-    public void PowerSwitch(Scene scene){
+    public void powerSwitch(Scene scene){
         Reactor reactor = new Reactor();
         scene.addActor(reactor, 32, 32);
 
@@ -123,7 +121,6 @@ public class Gameplay extends Scenario {
     }
 
     public void teleports(Scene scene){
-        Player player = scene.getFirstActorByType(Player.class);
         Teleport teleportA = new Teleport(null);
         Teleport teleportB = new Teleport(teleportA);
         teleportA.setDestination(teleportB);

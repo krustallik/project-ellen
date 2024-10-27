@@ -36,9 +36,7 @@ public class Helicopter extends AbstractActor {
 
             if(this.intersects(player)){
                 player.setEnergy(player.getEnergy()-1);
-                if(player.getEnergy()<=0){
-                    //
-                }
+
             }
         }
         else {

@@ -6,12 +6,11 @@ import sk.tuke.kpi.gamelib.graphics.Animation;
 public class PowerSwitch extends AbstractActor {
 
     public PowerSwitch(Switchable devive){
-        this.animation =new Animation("sprites/switch.png");
         setAnimation(animation);
         this.devive = devive;
     }
     private Switchable devive;
-    private Animation animation;
+    private Animation animation= new Animation("sprites/switch.png");;
 
     public Switchable getDevice(){
         return this.devive;

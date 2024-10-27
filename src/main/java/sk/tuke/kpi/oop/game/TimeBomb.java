@@ -14,7 +14,7 @@ import java.util.Objects;
 public class TimeBomb extends AbstractActor {
     private float countdownTime;
     private boolean activated;
-    private Animation bombAnimation;
+    private Animation bombAnimation  = new Animation("sprites/bomb.png");;
     private Animation activatedBombAnimation;
     private Animation explosionAnimation;
 
@@ -22,7 +22,7 @@ public class TimeBomb extends AbstractActor {
         this.countdownTime = countdownTime;
         this.activated = false;
         float frameDuration = countdownTime/6;
-        this.bombAnimation = new Animation("sprites/bomb.png");
+
         this.activatedBombAnimation = new Animation("sprites/bomb_activated.png", 16, 16, frameDuration);
         this.explosionAnimation = new Animation("sprites/small_explosion.png", 16, 16, 0.1f, Animation.PlayMode.ONCE);
 
