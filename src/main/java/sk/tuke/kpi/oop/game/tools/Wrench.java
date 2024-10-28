@@ -6,9 +6,9 @@ public class Wrench extends BreakableTool  {
 
     public Wrench() {
         super(2);
+        Animation animation = new Animation("wrench/hammer.png");
         setAnimation(animation);
 
     }
-    private Animation animation = new Animation("wrench/hammer.png");
 
 }
