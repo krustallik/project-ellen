@@ -7,7 +7,7 @@ public class Light extends Switchable implements EnergyConsumer{
     public Light(){
         this.lightOn = new Animation("sprites/light_on.png");
         this.lightOff = new Animation("sprites/light_off.png");
-        isSwitchedOn= false;
+        super.turnOff();
         isElectricity = false;
         updateAnimation();
     }
@@ -19,18 +19,15 @@ public class Light extends Switchable implements EnergyConsumer{
 
     @Override
     public void turnOn(){
-        isSwitchedOn = true;
+        super.turnOn();
         updateAnimation();
     }
     @Override
     public void turnOff(){
-        isSwitchedOn = false;
+        super.turnOff();
         updateAnimation();
     }
-    @Override
-    public boolean isOn(){
-        return isSwitchedOn;
-    }
+
 
 
 
@@ -41,7 +38,7 @@ public class Light extends Switchable implements EnergyConsumer{
 
     private void updateAnimation(){
         if(isElectricity) {
-            if (isSwitchedOn) {
+            if (isOn()) {
                 setAnimation(lightOn);
             } else {
                 setAnimation(lightOff);

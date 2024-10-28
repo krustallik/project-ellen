@@ -12,7 +12,7 @@ import sk.tuke.kpi.oop.game.tools.Hammer;
 public class Gameplay extends Scenario {
     @Override
     public void setupPlay(@NotNull Scene scene) {
-        teleports(scene);
+        powerSwitch(scene);
     }
 
     public void example(Scene scene){
@@ -37,7 +37,7 @@ public class Gameplay extends Scenario {
 
         new When<>(
             () -> reactor.getTemperature() >= 3000,
-            new Invoke<>(() -> reactor.repair())
+            new Invoke<>(() -> hammer.useWith(reactor))
         ).scheduleFor(reactor);
     }
 

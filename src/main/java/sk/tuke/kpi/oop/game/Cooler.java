@@ -19,21 +19,18 @@ public class Cooler extends Switchable {
     private Animation animation;
     @Override
     public void turnOn(){
-        isSwitchedOn = true;
+        super.turnOn();
         animation.play();
     }
     @Override
     public void turnOff(){
-        isSwitchedOn = false;
+        super.turnOff();
         animation.stop();
     }
-    @Override
-    public boolean isOn(){
-        return isSwitchedOn;
-    }
+
 
     protected void coolReactor(){
-        if(isSwitchedOn) {
+        if(isOn()) {
             reactor.decreaseTemperature(1);
         }
     }
