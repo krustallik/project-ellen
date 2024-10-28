@@ -15,7 +15,7 @@ public class Cooler extends Switchable {
         this.turnOn();
     }
 
-    protected Reactor reactor;
+    private Reactor reactor;
     private Animation animation;
     @Override
     public void turnOn(){

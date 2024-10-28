@@ -7,10 +7,11 @@ import sk.tuke.kpi.gamelib.framework.actions.Loop;
 
 public class SmartCooler extends Cooler{
 
-
+    private Reactor reactor;
     public SmartCooler(Reactor reactor) {
         super(reactor);
         turnOff();
+        this.reactor = reactor;
     }
 
     @Override
