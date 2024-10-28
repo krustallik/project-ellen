@@ -4,24 +4,17 @@ import sk.tuke.kpi.gamelib.Actor;
 import sk.tuke.kpi.gamelib.graphics.Animation;
 import sk.tuke.kpi.oop.game.DefectiveLight;
 
-public class Wrench extends BreakableTool  {
+public class Wrench extends BreakableTool<DefectiveLight> {
 
     public Wrench() {
         super(2);
-        Animation animation = new Animation("wrench/hammer.png");
-        setAnimation(animation);
-
+        setAnimation(new Animation("sprites/wrench.png"));
     }
 
     @Override
-    public void useWith(Actor actor) {
-        if (actor instanceof DefectiveLight) {
-            DefectiveLight light = (DefectiveLight) actor;
-            boolean repaired = light.repair();
-            if (repaired) {
-                super.useWith(actor);
-            }
+    public void useWith(DefectiveLight light) {
+        if (light.repair()) {
+            super.useWith(light);
         }
     }
-
 }

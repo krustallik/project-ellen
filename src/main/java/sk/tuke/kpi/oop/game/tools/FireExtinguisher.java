@@ -4,7 +4,7 @@ import sk.tuke.kpi.gamelib.Actor;
 import sk.tuke.kpi.gamelib.graphics.Animation;
 import sk.tuke.kpi.oop.game.Reactor;
 
-public class FireExtinguisher extends BreakableTool {
+public class FireExtinguisher extends BreakableTool<Reactor> {
 
     public FireExtinguisher() {
         super(1);
@@ -12,13 +12,9 @@ public class FireExtinguisher extends BreakableTool {
     }
 
     @Override
-    public void useWith(Actor actor) {
-        if (actor instanceof Reactor) {
-            Reactor reactor = (Reactor) actor;
-            boolean repaired = reactor.extinguish();
-            if (repaired) {
-                super.useWith(actor);
-            }
+    public void useWith(Reactor reactor) {
+        if (reactor.extinguish()) {
+            super.useWith(reactor);
         }
     }
 }

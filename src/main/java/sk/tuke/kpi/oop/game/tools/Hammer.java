@@ -4,7 +4,7 @@ import sk.tuke.kpi.gamelib.Actor;
 import sk.tuke.kpi.gamelib.graphics.Animation;
 import sk.tuke.kpi.oop.game.Reactor;
 
-public class Hammer extends BreakableTool {
+public class Hammer extends BreakableTool<Reactor> {
 
 
     public Hammer() {
@@ -18,13 +18,12 @@ public class Hammer extends BreakableTool {
     }
 
     @Override
-    public void useWith(Actor actor) {
-        if (actor instanceof Reactor) {
-            Reactor reactor = (Reactor) actor;
-            boolean repaired = reactor.repair();
+    public void useWith(Reactor actor) {
+
+            boolean repaired = actor.repair();
             if (repaired) {
                 super.useWith(actor);
             }
-        }
+
     }
 }
