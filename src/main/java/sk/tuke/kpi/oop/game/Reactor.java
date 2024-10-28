@@ -36,6 +36,7 @@ public class Reactor extends AbstractActor implements Switchable, Repairable {
 
     @Override
     public void addedToScene(@NotNull Scene scene) {
+        super.addedToScene(scene);
         new PerpetualReactorHeating(1).scheduleFor(this);
     }
 
