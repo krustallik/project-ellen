@@ -2,18 +2,29 @@ package sk.tuke.kpi.oop.game;
 
 import org.jetbrains.annotations.NotNull;
 import sk.tuke.kpi.gamelib.Scene;
+import sk.tuke.kpi.gamelib.framework.AbstractActor;
 import sk.tuke.kpi.gamelib.graphics.Animation;
 import sk.tuke.kpi.oop.game.actions.PerpetualReactorHeating;
 
 import java.util.HashSet;
 import java.util.Set;
 
-public class Reactor extends Switchable implements Repairable  {
+public class Reactor extends AbstractActor implements Switchable, Repairable {
 
-    public Reactor(){
+    private int temperature;
+    private int damage;
+    private Set<EnergyConsumer> devices;
+    private Animation normalAnimation;
+    private Animation hotAnimation;
+    private Animation brokenAnimation;
+    private Animation offAnimation;
+    private Animation reactor_extinguished;
+    private boolean isOn;
+
+    public Reactor() {
         this.temperature = 0;
         this.damage = 0;
-        super.turnOff();
+        this.isOn = false;
         this.reactor_extinguished = new Animation("sprites/reactor_extinguished");
         this.offAnimation = new Animation("sprites/reactor.png");
         this.normalAnimation = new Animation("sprites/reactor_on.png", 80, 80, 0.1f, Animation.PlayMode.LOOP_PINGPONG);
@@ -22,21 +33,9 @@ public class Reactor extends Switchable implements Repairable  {
         updateAnimation(temperature);
         devices = new HashSet<>();
     }
-    private int temperature;
-    private int damage;
-    private Set<EnergyConsumer> devices;
-
-    private Animation normalAnimation;
-    private Animation hotAnimation;
-    private Animation brokenAnimation;
-    private Animation offAnimation;
-    private Animation reactor_extinguished;
-
 
     @Override
     public void addedToScene(@NotNull Scene scene) {
-        super.addedToScene(scene);
-
         new PerpetualReactorHeating(1).scheduleFor(this);
     }
 
@@ -47,25 +46,32 @@ public class Reactor extends Switchable implements Repairable  {
     public int getDamage() {
         return damage;
     }
+
     @Override
     public void turnOn() {
-        super.turnOn();
+        isOn = true;
         for (EnergyConsumer device : devices) {
             device.setPowered(true);
         }
         updateAnimation(temperature);
     }
+
     @Override
     public void turnOff() {
-        super.turnOff();
+        isOn = false;
         for (EnergyConsumer device : devices) {
             device.setPowered(false);
         }
         updateAnimation(temperature);
     }
 
+    @Override
+    public boolean isOn() {
+        return isOn;
+    }
+
     public void increaseTemperature(int increment) {
-        if (damage < 100 && increment > 0 && isOn()) {
+        if (damage < 100 && increment > 0 && isOn) {
             addTemperature(increment);
             calculateDamage();
             limitTemperatureAndDamage();
@@ -95,18 +101,12 @@ public class Reactor extends Switchable implements Repairable  {
         if (temperature >= 6000 || damage >= 100) {
             temperature = 6000;
             damage = 100;
-            super.turnOff();
-            for (EnergyConsumer device : devices) {
-                device.setPowered(false);
-            }
+            turnOff();
         }
     }
 
-
-
-
-    public void decreaseTemperature(int decrement){
-        if(damage < 100 && decrement >0 && isOn() && temperature>0) {
+    public void decreaseTemperature(int decrement) {
+        if (damage < 100 && decrement > 0 && isOn && temperature > 0) {
             if (damage < 50) {
                 temperature -= decrement;
             } else if (damage < 100) {
@@ -114,53 +114,47 @@ public class Reactor extends Switchable implements Repairable  {
             }
             updateAnimation(temperature);
         }
-        if(temperature<0){
-            temperature=0; //abz nestalo sa nieco hranicne ako -1
+        if (temperature < 0) {
+            temperature = 0;
         }
     }
 
     @Override
-    public boolean repair(){
-        if(damage > 0 && damage <100){
+    public boolean repair() {
+        if (damage > 0 && damage < 100) {
             decreaseDamage();
-
             int newDamage = damage - 50;
             int newTemperature = (int) (2000 + newDamage * (4000.0 / 100.0));
-
-            if(newTemperature < temperature){
+            if (newTemperature < temperature) {
                 temperature = newTemperature;
             }
-
             updateAnimation(temperature);
             return true;
         }
         return false;
     }
 
-    private void decreaseDamage(){
-
-        damage -=50;
-        if(damage<0){
-            damage=0;
+    private void decreaseDamage() {
+        damage -= 50;
+        if (damage < 0) {
+            damage = 0;
         }
         updateAnimation(temperature);
     }
 
-    public boolean extinguish(){
-        if(damage == 100) {
+    public boolean extinguish() {
+        if (damage == 100) {
             temperature -= 4000;
             updateAnimation(temperature);
             return true;
         }
-        else {
-            return false;
-        }
+        return false;
     }
 
     private void updateAnimation(int temperature) {
-        if (isOn() && damage < 100) {
+        if (isOn && damage < 100) {
             setAnimationBasedOnTemperature(temperature);
-        } else if (!isOn() && damage < 100) {
+        } else if (!isOn && damage < 100) {
             setAnimation(offAnimation);
         } else if (isFullyDamaged() && temperature == 6000) {
             setAnimation(brokenAnimation);
@@ -178,17 +172,12 @@ public class Reactor extends Switchable implements Repairable  {
     }
 
     private boolean isFullyDamaged() {
-        return damage == 100 && !isOn();
+        return damage == 100 && !isOn;
     }
 
-
-
     public void addDevice(EnergyConsumer device) {
-        if (device != null) {
-            devices.add(device);
-            if (isOn()) {
-                device.setPowered(true);
-            }
+        if (device !=
+            null) { devices.add(device); if (isOn) { device.setPowered(true); }
         }
     }
 
@@ -198,5 +187,4 @@ public class Reactor extends Switchable implements Repairable  {
             devices.remove(device);
         }
     }
-
 }

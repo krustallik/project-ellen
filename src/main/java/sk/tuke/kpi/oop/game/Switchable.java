@@ -1,17 +1,7 @@
 package sk.tuke.kpi.oop.game;
 
-import sk.tuke.kpi.gamelib.framework.AbstractActor;
-
-public abstract class Switchable extends AbstractActor {
-    private boolean isSwitchedOn;
-    void turnOn(){
-        isSwitchedOn = true;
-    }
-    void turnOff(){
-        isSwitchedOn = false;
-    }
-
-    boolean isOn(){
-        return isSwitchedOn;
-    }
+public interface Switchable {
+    void turnOn();
+    void turnOff();
+    boolean isOn();
 }

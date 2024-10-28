@@ -9,11 +9,16 @@ import sk.tuke.kpi.gamelib.graphics.Animation;
 
 public class Helicopter extends AbstractActor {
 
+    private Player player;
+
+    public Helicopter() {
+        this(null);
+    }
+
     public Helicopter(Player player) {
         this.player = player;
-        setAnimation(new Animation("sprites/heli.png",64,64,0.2f, Animation.PlayMode.LOOP_PINGPONG));
+        setAnimation(new Animation("sprites/heli.png", 64, 64, 0.2f, Animation.PlayMode.LOOP_PINGPONG));
     }
-    private Player player;
 
     public void searchAndDestroy() {
         int playerCoordinateX;
@@ -21,6 +26,7 @@ public class Helicopter extends AbstractActor {
         int moveY;
         int moveX;
         Scene scene = this.getScene();
+
         if (player == null && scene != null) {
             player = scene.getFirstActorByType(Player.class);
         }
@@ -32,14 +38,12 @@ public class Helicopter extends AbstractActor {
             moveX = (playerCoordinateX > this.getPosX()) ? 1 : -1;
             moveY = (playerCoordinateY > this.getPosY()) ? 1 : -1;
 
-            this.setPosition(this.getPosX()+moveX,this.getPosY()+moveY);
+            this.setPosition(this.getPosX() + moveX, this.getPosY() + moveY);
 
-            if(this.intersects(player)){
-                player.setEnergy(player.getEnergy()-1);
-
+            if (this.intersects(player)) {
+                player.setEnergy(player.getEnergy() - 1);
             }
-        }
-        else {
+        } else {
             System.out.println("Player not found!");
         }
     }

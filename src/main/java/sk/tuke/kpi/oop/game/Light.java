@@ -1,50 +1,56 @@
 package sk.tuke.kpi.oop.game;
 
+import sk.tuke.kpi.gamelib.framework.AbstractActor;
 import sk.tuke.kpi.gamelib.graphics.Animation;
 
-public class Light extends Switchable implements EnergyConsumer{
-
-    public Light(){
-        this.lightOn = new Animation("sprites/light_on.png");
-        this.lightOff = new Animation("sprites/light_off.png");
-        super.turnOff();
-        isElectricity = false;
-        updateAnimation();
-    }
-
+public class Light extends AbstractActor implements Switchable, EnergyConsumer {
 
     private Animation lightOn;
     private Animation lightOff;
     private boolean isElectricity;
+    private boolean isOn;
 
-    @Override
-    public void turnOn(){
-        super.turnOn();
+    public Light() {
+        this.lightOn = new Animation("sprites/light_on.png");
+        this.lightOff = new Animation("sprites/light_off.png");
+        this.isOn = false;
+        this.isElectricity = false;
         updateAnimation();
     }
+
     @Override
-    public void turnOff(){
-        super.turnOff();
+    public void turnOn() {
+        isOn = true;
         updateAnimation();
     }
 
+    @Override
+    public void turnOff() {
+        isOn = false;
+        updateAnimation();
+    }
 
+    @Override
+    public boolean isOn() {
+        return isOn;
+    }
 
+    public void toggle() {
+        if (isOn) {
+            turnOff();
+        } else {
+            turnOn();
+        }
+    }
 
-//    public void toggle(){
-//        isSwitchedOn = !isSwitchedOn;
-//        updateAnimation();
-//    }
-
-    private void updateAnimation(){
-        if(isElectricity) {
-            if (isOn()) {
+    private void updateAnimation() {
+        if (isElectricity) {
+            if (isOn) {
                 setAnimation(lightOn);
             } else {
                 setAnimation(lightOff);
             }
-        }
-        else{
+        } else {
             setAnimation(lightOff);
         }
     }

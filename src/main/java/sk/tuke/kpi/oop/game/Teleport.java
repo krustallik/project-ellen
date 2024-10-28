@@ -20,8 +20,7 @@ public class Teleport extends AbstractActor {
     }
 
     public Teleport() {
-        this.recentlyTeleported = false;
-        setAnimation(new Animation("sprites/lift.png"));
+        this(null);
     }
 
     public Teleport getDestination() {
@@ -34,21 +33,19 @@ public class Teleport extends AbstractActor {
         }
     }
 
-    public void teleportPlayer(AbstractActor player) {
+    public void teleportPlayer(Player player) {
         if (destination != null && player != null && !recentlyTeleported && isPlayerInTeleportArea(player)) {
+            player.setPosition(
+                destination.getPosX() + destination.getWidth() / 2 - player.getWidth() / 2,
+                destination.getPosY() + destination.getHeight() / 2 - player.getHeight() / 2
+            );
 
-                player.setPosition(
-                    destination.getPosX() + destination.getWidth() / 2 - player.getWidth() / 2,
-                    destination.getPosY() + destination.getHeight() / 2 - player.getHeight() / 2
-                );
-
-                recentlyTeleported = true;
-                destination.recentlyTeleported = true;
-
+            recentlyTeleported = true;
+            destination.recentlyTeleported = true;
         }
     }
 
-    private boolean isPlayerInTeleportArea(AbstractActor player) {
+    private boolean isPlayerInTeleportArea(Player player) {
         float playerCenterX = player.getPosX() + player.getWidth() / 2;
         float playerCenterY = player.getPosY() + player.getHeight() / 2;
 
@@ -56,7 +53,7 @@ public class Teleport extends AbstractActor {
             && playerCenterY >= getPosY() && playerCenterY <= getPosY() + getHeight();
     }
 
-    public void updateTeleportStatus(AbstractActor player) {
+    public void updateTeleportStatus(Player player) {
         if (!isPlayerInTeleportArea(player)) {
             recentlyTeleported = false;
         }

@@ -1,9 +1,6 @@
 package sk.tuke.kpi.oop.game;
 
-
 import sk.tuke.kpi.gamelib.Scene;
-
-
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Rectangle2D;
 import java.util.List;
@@ -24,6 +21,13 @@ public class ChainBomb extends TimeBomb {
         Scene scene = getScene();
         if (scene == null) return;
 
+        activateNearbyBombs();
+    }
+
+    private void activateNearbyBombs() {
+        Scene scene = getScene();
+        if (scene == null) return;
+
         Ellipse2D.Float explosionArea = new Ellipse2D.Float(
             getPosX() - ACTIVATION_RADIUS,
             getPosY() - ACTIVATION_RADIUS,
@@ -40,13 +44,21 @@ public class ChainBomb extends TimeBomb {
             })
             .collect(Collectors.toList());
 
-        nearbyBombs.forEach(ChainBomb::activate);
+        nearbyBombs.forEach(ChainBomb::activateAndDetonateIfNeeded);
+    }
+
+    private void activateAndDetonateIfNeeded() {
+        if (!isActivated()) {
+            super.activate();
+            activateNearbyBombs();
+        }
     }
 
     @Override
     public void activate() {
         if (!isActivated()) {
             super.activate();
+            activateNearbyBombs();
         }
     }
 }
