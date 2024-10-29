@@ -1,10 +1,10 @@
 package sk.tuke.kpi.oop.game;
 
+import sk.tuke.kpi.gamelib.Actor;
 import sk.tuke.kpi.gamelib.Scene;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Rectangle2D;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class ChainBomb extends TimeBomb {
 
@@ -29,22 +29,27 @@ public class ChainBomb extends TimeBomb {
         if (scene == null) return;
 
         Ellipse2D.Float explosionArea = new Ellipse2D.Float(
-            this.getPosX() - ACTIVATION_RADIUS,
-            this.getPosY() - ACTIVATION_RADIUS,
+            getPosX() - ACTIVATION_RADIUS,
+            getPosY() - ACTIVATION_RADIUS,
             ACTIVATION_RADIUS * 2+2,
             ACTIVATION_RADIUS * 2+2
         );
 
-        List<ChainBomb> nearbyBombs = scene.getActors().stream()
-            .filter(actor -> actor instanceof ChainBomb && actor != this && !((ChainBomb) actor).isActivated())
-            .map(actor -> (ChainBomb) actor)
-            .filter(bomb -> {
-                Rectangle2D.Float bombArea = new Rectangle2D.Float(bomb.getPosX(), bomb.getPosY(), bomb.getWidth(), bomb.getHeight());
-                return explosionArea.intersects(bombArea);
-            })
-            .collect(Collectors.toList());
+        List<Actor> actors = getScene().getActors();
+        //List<ChainBomb> bombs;
+        for (Actor bomb: actors) {
+            if (bomb instanceof ChainBomb && bomb != this && !((ChainBomb) bomb).isActivated()) {
+                {
+                    Rectangle2D.Float bombArea = new Rectangle2D.Float(bomb.getPosX()- (float) bomb.getWidth() /2, bomb.getPosY()- (float) bomb.getHeight() /2, bomb.getWidth(), bomb.getHeight());
 
-        nearbyBombs.forEach(ChainBomb::activateAndDetonateIfNeeded);
+
+                    if (explosionArea.intersects(bombArea)) {
+                        ((ChainBomb) bomb).activateAndDetonateIfNeeded();}
+
+                }
+            }
+        }
+
     }
 
     private void activateAndDetonateIfNeeded() {
