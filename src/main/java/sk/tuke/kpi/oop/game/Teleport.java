@@ -36,9 +36,9 @@ public class Teleport extends AbstractActor {
     }
 
     public void teleport(Player player) {
-        destination.teleportPlayer();
+        destination.teleportPlayer(player);
     }
-    public void teleportPlayer(){
+    public void teleportPlayer(Player player){
 
 
         int newPlayerPosX = getPosX() + (getWidth() - player.getWidth()) / 2;
