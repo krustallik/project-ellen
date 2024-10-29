@@ -11,14 +11,11 @@ import java.util.Objects;
 
 public class Helicopter extends AbstractActor {
 
-    private Player player;
+    //private Player player;
 
-    public Helicopter() {
-        this(null);
-    }
 
-    public Helicopter(Player player) {
-        this.player = player;
+    public Helicopter( ) {
+        //this.player = player;
         setAnimation(new Animation("sprites/heli.png", 64, 64, 0.2f, Animation.PlayMode.LOOP_PINGPONG));
     }
 
@@ -55,9 +52,9 @@ public class Helicopter extends AbstractActor {
     public void addedToScene(Scene scene) {
         super.addedToScene(scene);
 
-        if (player == null) {
-            player = scene.getFirstActorByType(Player.class);
-        }
+        //if (player == null) {
+            //player = scene.getFirstActorByType(Player.class);
+        //}
 
         new Loop<>(new Invoke<>(this::searchAndDestroy)).scheduleFor(this);
     }

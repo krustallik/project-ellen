@@ -106,18 +106,16 @@ public class Gameplay extends Scenario {
     }
 
     public void bomb(Scene scene) {
-        Light light = new Light();
         ChainBomb chainBomb1 = new ChainBomb(3);
         ChainBomb chainBomb2 = new ChainBomb(3);
         ChainBomb chainBomb3 = new ChainBomb(3);
         ChainBomb chainBomb4 = new ChainBomb(3);
 
-        scene.addActor(chainBomb1, 100, 100);
-        scene.addActor(chainBomb2, 150, 100);
-        scene.addActor(chainBomb3, 200, 100);
-        scene.addActor(chainBomb4, 100, 50);
+        scene.addActor(chainBomb1, 150, 150);
+        scene.addActor(chainBomb2, 200, 150);
+        scene.addActor(chainBomb3, 125, 70);
+        scene.addActor(chainBomb4, 200, 50);
 
-        scene.addActor(light,80,80);
 
         chainBomb1.activate();
     }
