@@ -16,10 +16,12 @@ public class Helicopter extends AbstractActor {
     public Helicopter() {
         setAnimation(new Animation("sprites/heli.png", 64, 64, 0.2f, Animation.PlayMode.LOOP_PINGPONG));
 
-        new Loop<>(new Invoke<>(this::searchAndDestroy)).scheduleFor(this);
+    }
+    public void searchAndDestroy() {
+        new Loop<>(new Invoke<>(this::search)).scheduleFor(this);
     }
 
-    public void searchAndDestroy() {
+    public void search() {
         int playerCoordinateX;
         int playerCoordinateY;
         int moveY;
