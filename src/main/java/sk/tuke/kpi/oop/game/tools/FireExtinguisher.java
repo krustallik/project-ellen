@@ -12,10 +12,9 @@ public class FireExtinguisher extends BreakableTool<Reactor> {
 
     @Override
     public void useWith(Reactor reactor) {
-        if (reactor != null) {
-            if (reactor.extinguish()) {
+        if (reactor != null && reactor.extinguish()) {
                 super.useWith(reactor);
-            }
+
         }
     }
 }
