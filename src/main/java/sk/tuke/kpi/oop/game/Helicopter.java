@@ -21,7 +21,7 @@ public class Helicopter extends AbstractActor {
         new Loop<>(new Invoke<>(this::search)).scheduleFor(this);
     }
 
-    public void search() {
+    private void search() {
         int playerCoordinateX;
         int playerCoordinateY;
         int moveY;

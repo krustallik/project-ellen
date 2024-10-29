@@ -30,7 +30,6 @@ public class Gameplay extends Scenario {
 
         ).scheduleFor(cooler);
 
-
         Hammer hammer = new Hammer();
         scene.addActor(hammer,200,200);
 
@@ -135,3 +134,4 @@ public class Gameplay extends Scenario {
     }
 
 }
+
