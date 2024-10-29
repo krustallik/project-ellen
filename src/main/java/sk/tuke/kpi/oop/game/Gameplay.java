@@ -12,7 +12,7 @@ import sk.tuke.kpi.oop.game.tools.Hammer;
 public class Gameplay extends Scenario {
     @Override
     public void setupPlay(@NotNull Scene scene) {
-        teleports(scene);
+        bomb(scene);
     }
 
     public void example(Scene scene){
@@ -106,15 +106,15 @@ public class Gameplay extends Scenario {
     }
 
     public void bomb(Scene scene) {
-        ChainBomb chainBomb1 = new ChainBomb(3);
-        ChainBomb chainBomb2 = new ChainBomb(3);
-        ChainBomb chainBomb3 = new ChainBomb(3);
-        ChainBomb chainBomb4 = new ChainBomb(3);
+        ChainBomb chainBomb1 = new ChainBomb(1);
+        ChainBomb chainBomb2 = new ChainBomb(1);
+        ChainBomb chainBomb3 = new ChainBomb(1);
+        //ChainBomb chainBomb4 = new ChainBomb(3);
 
         scene.addActor(chainBomb1, 150, 150);
-        scene.addActor(chainBomb2, 200, 150);
+        scene.addActor(chainBomb2, 200, 95);
         scene.addActor(chainBomb3, 125, 70);
-        scene.addActor(chainBomb4, 200, 50);
+        //scene.addActor(chainBomb4, 200, 50);
 
 
         chainBomb1.activate();
