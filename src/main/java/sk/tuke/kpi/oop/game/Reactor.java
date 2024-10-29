@@ -20,12 +20,13 @@ public class Reactor extends AbstractActor implements Switchable, Repairable {
     private Animation offAnimation;
     private Animation reactor_extinguished;
     private boolean isOn;
+    private boolean wasExtinguished;
 
     public Reactor() {
         this.temperature = 0;
         this.damage = 0;
         this.isOn = false;
-        this.reactor_extinguished = new Animation("sprites/reactor_extinguished");
+        this.reactor_extinguished = new Animation("sprites/reactor_extinguished.png");
         this.offAnimation = new Animation("sprites/reactor.png");
         this.normalAnimation = new Animation("sprites/reactor_on.png", 80, 80, 0.1f, Animation.PlayMode.LOOP_PINGPONG);
         this.hotAnimation = new Animation("sprites/reactor_hot.png", 80, 80, 0.05f, Animation.PlayMode.LOOP_PINGPONG);
@@ -50,7 +51,7 @@ public class Reactor extends AbstractActor implements Switchable, Repairable {
 
     @Override
     public void turnOn() {
-        if(!isFullyDamaged()) {
+        if(!isFullyDamaged() && !wasExtinguished) {
             isOn = true;
             for (EnergyConsumer device : devices) {
                 device.setPowered(true);
@@ -149,8 +150,10 @@ public class Reactor extends AbstractActor implements Switchable, Repairable {
     }
 
     public boolean extinguish() {
+
         if (damage == 100) {
             temperature -= 4000;
+            wasExtinguished = true;
             updateAnimation(temperature);
             return true;
         }
@@ -162,9 +165,9 @@ public class Reactor extends AbstractActor implements Switchable, Repairable {
             setAnimationBasedOnTemperature(temperature);
         } else if (!isOn && damage < 100) {
             setAnimation(offAnimation);
-        } else if (isFullyDamaged() && temperature == 6000) {
+        } else if (isFullyDamaged() && temperature >= 6000 && !wasExtinguished) {
             setAnimation(brokenAnimation);
-        } else {
+        } else if (wasExtinguished) {
             setAnimation(reactor_extinguished);
         }
     }

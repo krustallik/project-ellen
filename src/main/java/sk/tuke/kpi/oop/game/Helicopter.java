@@ -41,10 +41,13 @@ public class Helicopter extends AbstractActor {
         moveX = (playerCoordinateX > this.getPosX()) ? 1 : -1;
         moveY = (playerCoordinateY > this.getPosY()) ? 1 : -1;
 
-        this.setPosition(this.getPosX() + moveX, this.getPosY() + moveY);
+        if(getPosX() !=0 && getPosY() !=0) {
 
-        if (this.intersects(player)) {
-            player.setEnergy(player.getEnergy() - 1);
+            this.setPosition(this.getPosX() + moveX, this.getPosY() + moveY);
+
+            if (this.intersects(player)) {
+                player.setEnergy(player.getEnergy() - 1);
+            }
         }
     }
 
