@@ -50,20 +50,24 @@ public class Reactor extends AbstractActor implements Switchable, Repairable {
 
     @Override
     public void turnOn() {
-        isOn = true;
-        for (EnergyConsumer device : devices) {
-            device.setPowered(true);
+        if(!isFullyDamaged()) {
+            isOn = true;
+            for (EnergyConsumer device : devices) {
+                device.setPowered(true);
+            }
+            updateAnimation(temperature);
         }
-        updateAnimation(temperature);
     }
 
     @Override
     public void turnOff() {
-        isOn = false;
-        for (EnergyConsumer device : devices) {
-            device.setPowered(false);
+        if(!isFullyDamaged()) {
+            isOn = false;
+            for (EnergyConsumer device : devices) {
+                device.setPowered(false);
+            }
+            updateAnimation(temperature);
         }
-        updateAnimation(temperature);
     }
 
     @Override
@@ -100,7 +104,6 @@ public class Reactor extends AbstractActor implements Switchable, Repairable {
 
     private void limitTemperatureAndDamage() {
         if (temperature >= 6000 || damage >= 100) {
-            temperature = 6000;
             damage = 100;
             turnOff();
         }
@@ -123,15 +126,17 @@ public class Reactor extends AbstractActor implements Switchable, Repairable {
     @Override
     public boolean repair() {
         if (damage > 0 && damage < 100) {
-            decreaseDamage();
             int newDamage = damage - 50;
-            int newTemperature = (int) (2000 + newDamage * (4000.0 / 100.0));
+            decreaseDamage();
+
+            int newTemperature = 2000 + newDamage*40;
             if (newTemperature < temperature) {
                 temperature = newTemperature;
             }
             updateAnimation(temperature);
             return true;
         }
+        updateAnimation(temperature);
         return false;
     }
 

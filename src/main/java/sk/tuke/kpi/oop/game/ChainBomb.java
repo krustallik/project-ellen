@@ -29,10 +29,10 @@ public class ChainBomb extends TimeBomb {
         if (scene == null) return;
 
         Ellipse2D.Float explosionArea = new Ellipse2D.Float(
-            getPosX() - ACTIVATION_RADIUS,
-            getPosY() - ACTIVATION_RADIUS,
-            ACTIVATION_RADIUS * 2,
-            ACTIVATION_RADIUS * 2
+            this.getPosX() - ACTIVATION_RADIUS,
+            this.getPosY() - ACTIVATION_RADIUS,
+            ACTIVATION_RADIUS * 2+2,
+            ACTIVATION_RADIUS * 2+2
         );
 
         List<ChainBomb> nearbyBombs = scene.getActors().stream()

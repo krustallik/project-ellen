@@ -18,11 +18,13 @@ public class Hammer extends BreakableTool<Reactor> {
 
     @Override
     public void useWith(Reactor actor) {
+        if (actor != null) {
 
             boolean repaired = actor.repair();
             if (repaired) {
                 super.useWith(actor);
             }
 
+        }
     }
 }

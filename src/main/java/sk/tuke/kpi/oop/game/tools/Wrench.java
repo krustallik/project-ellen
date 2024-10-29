@@ -12,8 +12,10 @@ public class Wrench extends BreakableTool<DefectiveLight> {
 
     @Override
     public void useWith(DefectiveLight light) {
-        if (light.repair()) {
-            super.useWith(light);
+        if (light != null) {
+            if (light.repair()) {
+                super.useWith(light);
+            }
         }
     }
 }

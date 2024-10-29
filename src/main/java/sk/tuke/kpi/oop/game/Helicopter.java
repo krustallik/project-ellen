@@ -7,6 +7,8 @@ import sk.tuke.kpi.gamelib.framework.Player;
 import sk.tuke.kpi.gamelib.framework.actions.Loop;
 import sk.tuke.kpi.gamelib.graphics.Animation;
 
+import java.util.Objects;
+
 public class Helicopter extends AbstractActor {
 
     private Player player;
@@ -25,26 +27,24 @@ public class Helicopter extends AbstractActor {
         int playerCoordinateY;
         int moveY;
         int moveX;
-        Scene scene = this.getScene();
+        //Scene scene = this.getScene();
 
-        if (player == null && scene != null) {
-            player = scene.getFirstActorByType(Player.class);
+        Player player = Objects.requireNonNull(getScene()).getFirstActorByType(Player.class);
+        if (player == null || player.getScene() == null) {
+            return;
         }
 
-        if (player != null) {
-            playerCoordinateX = player.getPosX();
-            playerCoordinateY = player.getPosY();
 
-            moveX = (playerCoordinateX > this.getPosX()) ? 1 : -1;
-            moveY = (playerCoordinateY > this.getPosY()) ? 1 : -1;
+        playerCoordinateX = player.getPosX();
+        playerCoordinateY = player.getPosY();
 
-            this.setPosition(this.getPosX() + moveX, this.getPosY() + moveY);
+        moveX = (playerCoordinateX > this.getPosX()) ? 1 : -1;
+        moveY = (playerCoordinateY > this.getPosY()) ? 1 : -1;
 
-            if (this.intersects(player)) {
-                player.setEnergy(player.getEnergy() - 1);
-            }
-        } else {
-            System.out.println("Player not found!");
+        this.setPosition(this.getPosX() + moveX, this.getPosY() + moveY);
+
+        if (this.intersects(player)) {
+            player.setEnergy(player.getEnergy() - 1);
         }
     }
 

@@ -22,15 +22,16 @@ public class SmartCooler extends Cooler{
     }
 
     private void controlCooling() {
-        int currentTemperature = reactor.getTemperature();
+        if (reactor != null) {
+            int currentTemperature = reactor.getTemperature();
 
-        if (currentTemperature > 1500 && isOn()) {
-            coolReactor();
-        }
-        else if (currentTemperature <= 1500 && isOn()) {
-            turnOff();
-        } else if (currentTemperature > 2500 && !isOn()) {
-            turnOn();
+            if (currentTemperature > 1500 && isOn()) {
+                coolReactor();
+            } else if (currentTemperature <= 1500 && isOn()) {
+                turnOff();
+            } else if (currentTemperature > 2500 && !isOn()) {
+                turnOn();
+            }
         }
     }
 }
