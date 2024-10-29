@@ -12,7 +12,7 @@ import sk.tuke.kpi.oop.game.tools.Hammer;
 public class Gameplay extends Scenario {
     @Override
     public void setupPlay(@NotNull Scene scene) {
-        bomb(scene);
+        teleports(scene);
     }
 
     public void example(Scene scene){
@@ -127,9 +127,9 @@ public class Gameplay extends Scenario {
         Teleport teleportB = new Teleport(teleportc);
         teleportA.setDestination(teleportB);
 
-        scene.addActor(teleportA, 200, 200);
-        scene.addActor(teleportB, 350, 200);
-        scene.addActor(teleportc, 500, 200);
+        scene.addActor(teleportA, 32, 32);
+        scene.addActor(teleportB, 124, 124);
+        scene.addActor(teleportc, 240, 200);
 
     }
 

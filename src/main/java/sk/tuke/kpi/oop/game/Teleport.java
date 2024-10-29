@@ -34,15 +34,15 @@ public class Teleport extends AbstractActor {
     }
 
     public void teleportPlayer(Player player) {
+        if (destination != null) {
             player.setPosition(
-                destination.getPosX() + destination.getWidth() / 2 - player.getWidth() / 2,
-                destination.getPosY() + destination.getHeight() / 2 - player.getHeight() / 2
+                destination.getPosX() + (destination.getWidth() - player.getWidth()) / 2,
+                destination.getPosY() + (destination.getHeight() - player.getHeight()) / 2
             );
-
             recentlyTeleported = true;
             destination.recentlyTeleported = true;
+        }
     }
-
 
     private boolean isPlayerInTeleportArea(Player player) {
         float playerCenterX = player.getPosX() + player.getWidth() / 2;
@@ -66,7 +66,7 @@ public class Teleport extends AbstractActor {
             if (player != null) {
                 updateTeleportStatus(player);
                 if (destination != null && !recentlyTeleported && isPlayerInTeleportArea(player)) {
-                    teleportPlayer(player);
+                    destination.teleportPlayer(player);  // Voláme metódu teleportPlayer na cieľovom teleportu
                 }
             }
         })).scheduleFor(this);
