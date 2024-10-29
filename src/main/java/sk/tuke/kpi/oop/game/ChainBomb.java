@@ -43,8 +43,8 @@ public class ChainBomb extends TimeBomb {
                         Rectangle2D.Float bombRectangle = new Rectangle2D.Float(
                             bomb.getPosX() - bomb.getWidth() / 2,
                             bomb.getPosY() - bomb.getHeight() / 2,
-                            bomb.getWidth(),
-                            bomb.getHeight()
+                            bomb.getWidth()-1,
+                            bomb.getHeight()-1
                         );
                         System.out.println("\nBombs:\n");
 
