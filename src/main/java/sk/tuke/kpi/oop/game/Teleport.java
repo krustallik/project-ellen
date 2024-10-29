@@ -44,8 +44,8 @@ public class Teleport extends AbstractActor {
         System.out.println("Teleporting player from (" + getPosX() + ", " + getPosY() + ") " +
             "to (" + destination.getPosX() + ", " + destination.getPosY() + ")");
 
-        int newPlayerPosX = destination.getPosX() + destination.getWidth() / 2 - player.getWidth() / 2;
-        int newPlayerPosY = destination.getPosY() + destination.getHeight() / 2 - player.getHeight() / 2;
+        int newPlayerPosX = destination.getPosX() + (destination.getWidth() - player.getWidth()) / 2;
+        int newPlayerPosY = destination.getPosY() + (destination.getHeight() - player.getHeight()) / 2;
         player.setPosition(newPlayerPosX, newPlayerPosY);
 
         int playerCenterX = player.getPosX() + player.getWidth() / 2;
@@ -61,9 +61,6 @@ public class Teleport extends AbstractActor {
         destination.recentlyTeleported = true;
         destination.player = player;
     }
-
-
-
 
     private boolean isPlayerInTeleportArea(Player player) {
         float playerCenterX = player.getPosX() + player.getWidth() / 2;
