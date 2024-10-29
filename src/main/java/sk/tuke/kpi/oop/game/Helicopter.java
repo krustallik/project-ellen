@@ -14,9 +14,10 @@ public class Helicopter extends AbstractActor {
     //private Player player;
 
 
-    public Helicopter( ) {
-        //this.player = player;
+    public Helicopter() {
         setAnimation(new Animation("sprites/heli.png", 64, 64, 0.2f, Animation.PlayMode.LOOP_PINGPONG));
+
+        new Loop<>(new Invoke<>(this::searchAndDestroy)).scheduleFor(this);
     }
 
     public void searchAndDestroy() {
@@ -38,24 +39,12 @@ public class Helicopter extends AbstractActor {
         moveX = (playerCoordinateX > this.getPosX()) ? 1 : -1;
         moveY = (playerCoordinateY > this.getPosY()) ? 1 : -1;
 
-        if(getPosX() !=0 && getPosY() !=0) {
 
             this.setPosition(this.getPosX() + moveX, this.getPosY() + moveY);
 
             if (this.intersects(player)) {
                 player.setEnergy(player.getEnergy() - 1);
             }
-        }
     }
 
-    @Override
-    public void addedToScene(Scene scene) {
-        super.addedToScene(scene);
-
-        //if (player == null) {
-            //player = scene.getFirstActorByType(Player.class);
-        //}
-
-        new Loop<>(new Invoke<>(this::searchAndDestroy)).scheduleFor(this);
-    }
 }
