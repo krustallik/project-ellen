@@ -35,31 +35,26 @@ public class Teleport extends AbstractActor {
         }
     }
 
-    public void teleportPlayer(Player player) {
-        if (destination == null) {
-            System.out.println("Teleportation failed: No destination set.");
-            return;
-        }
+    public void teleport(Player player) {
+        destination.teleportPlayer();
+    }
+    public void teleportPlayer(){
 
-        System.out.println("Teleporting player from (" + getPosX() + ", " + getPosY() + ") " +
-            "to (" + destination.getPosX() + ", " + destination.getPosY() + ")");
 
-        int newPlayerPosX = destination.getPosX() + (destination.getWidth() - player.getWidth()) / 2;
-        int newPlayerPosY = destination.getPosY() + (destination.getHeight() - player.getHeight()) / 2;
+        int newPlayerPosX = getPosX() + (getWidth() - player.getWidth()) / 2;
+        int newPlayerPosY = getPosY() + (getHeight() - player.getHeight()) / 2;
         player.setPosition(newPlayerPosX, newPlayerPosY);
 
         int playerCenterX = player.getPosX() + player.getWidth() / 2;
         int playerCenterY = player.getPosY() + player.getHeight() / 2;
-        int teleportCenterX = destination.getPosX() + destination.getWidth() / 2;
-        int teleportCenterY = destination.getPosY() + destination.getHeight() / 2;
+        int teleportCenterX = getPosX() + getWidth() / 2;
+        int teleportCenterY = getPosY() + getHeight() / 2;
 
         System.out.println("Player new position: (" + player.getPosX() + ", " + player.getPosY() + ")");
         System.out.println("Player center: (" + playerCenterX + ", " + playerCenterY + ")");
         System.out.println("Teleport center: (" + teleportCenterX + ", " + teleportCenterY + ")");
 
         recentlyTeleported = true;
-        destination.recentlyTeleported = true;
-        destination.player = player;
     }
 
     private boolean isPlayerInTeleportArea(Player player) {
@@ -84,7 +79,7 @@ public class Teleport extends AbstractActor {
             if (player != null) {
                 updateTeleportStatus(player);
                 if (destination != null && !recentlyTeleported && isPlayerInTeleportArea(player)) {
-                    teleportPlayer(player);
+                    teleport(player);
                     updateTeleportStatus(player);
                 }
             }

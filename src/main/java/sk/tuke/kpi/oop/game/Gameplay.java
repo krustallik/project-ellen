@@ -126,10 +126,11 @@ public class Gameplay extends Scenario {
         Teleport teleportc = new Teleport(null);
         Teleport teleportB = new Teleport(teleportc);
         teleportA.setDestination(teleportB);
+        teleportc.setDestination(teleportA);
 
         scene.addActor(teleportA, 32, 32);
-        scene.addActor(teleportB, 124, 124);
-        scene.addActor(teleportc, 240, 200);
+        scene.addActor(teleportB, 250, 250);
+        scene.addActor(teleportc, 350, 350);
 
     }
 
