@@ -3,6 +3,7 @@ package sk.tuke.kpi.oop.game;
 import sk.tuke.kpi.gamelib.*;
 import sk.tuke.kpi.gamelib.backends.lwjgl.LwjglBackend;
 import sk.tuke.kpi.oop.game.scenarios.FirstSteps;
+import sk.tuke.kpi.oop.game.scenarios.TrainingGameplay;
 
 public class Main {
     public static void main(String[] args) {
@@ -18,7 +19,7 @@ public class Main {
         // pouzijeme implementaciu rozhrania `Scene` triedou `World`
         Scene scene = new World("world");
 
-        FirstSteps firstSteps = new FirstSteps();
+        TrainingGameplay firstSteps = new TrainingGameplay();
 
         scene.addListener(firstSteps);
 

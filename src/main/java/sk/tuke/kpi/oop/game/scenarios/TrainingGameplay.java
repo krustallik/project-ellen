@@ -1,19 +1,26 @@
 package sk.tuke.kpi.oop.game.scenarios;
 
 import org.jetbrains.annotations.NotNull;
+import sk.tuke.kpi.gamelib.GameApplication;
+import sk.tuke.kpi.gamelib.Input;
 import sk.tuke.kpi.gamelib.Scene;
 import sk.tuke.kpi.gamelib.actions.ActionSequence;
 import sk.tuke.kpi.gamelib.actions.Invoke;
 import sk.tuke.kpi.gamelib.actions.Wait;
 import sk.tuke.kpi.gamelib.actions.When;
+import sk.tuke.kpi.gamelib.framework.Player;
 import sk.tuke.kpi.gamelib.framework.Scenario;
 import sk.tuke.kpi.oop.game.*;
-import sk.tuke.kpi.oop.game.tools.Hammer;
+import sk.tuke.kpi.oop.game.actions.Use;
+import sk.tuke.kpi.oop.game.characters.Ripley;
+import sk.tuke.kpi.oop.game.controllers.KeeperController;
+import sk.tuke.kpi.oop.game.controllers.MovableController;
+import sk.tuke.kpi.oop.game.items.*;
 
 public class TrainingGameplay extends Scenario {
     @Override
     public void setupPlay(@NotNull Scene scene) {
-        bomb(scene);
+        backpack(scene);
     }
 
     public void example(Scene scene){
@@ -133,6 +140,92 @@ public class TrainingGameplay extends Scenario {
         scene.addActor(teleportc, 350, 350);
 
     }
+
+    public void energyUse(Scene scene){
+
+        Ripley ripley = new Ripley();
+        MovableController movableController = new MovableController(ripley);
+
+        Input input = scene.getInput();
+        input.registerListener(movableController);
+
+        scene.addActor(ripley, 50, 50);
+
+
+
+        Energy energy = new Energy();
+        scene.addActor(energy, 100, 100);
+
+        new When<>(
+            () -> ripley.intersects(energy),
+            new Invoke<>(() -> new Use<>(energy).scheduleFor(ripley))
+        ).scheduleFor(ripley);
+
+
+    }
+
+    public void backpack(Scene scene) {
+        Ripley ripley = new Ripley();
+        MovableController movableController = new MovableController(ripley);
+        KeeperController keeperController = new KeeperController(ripley);
+
+        Input input = scene.getInput();
+        input.registerListener(movableController);
+        input.registerListener(keeperController);
+
+        scene.addActor(ripley, 50, 50);
+
+        Collectible hammer = new Hammer();
+        Collectible wrench = new Wrench();
+        Collectible fireExtinguisher = new FireExtinguisher();
+
+        Backpack backpack = ripley.getBackpack();
+        backpack.add(hammer);
+        backpack.add(wrench);
+        backpack.add(fireExtinguisher);
+
+        for (int i = 1; i <= 15; i++) {
+            Collectible item;
+            if (i % 3 == 0) {
+                item = new Hammer();
+            } else if (i % 3 == 1) {
+                item = new Wrench();
+            } else {
+                item = new FireExtinguisher();
+            }
+            int x = -100 + (i * 20);
+            int y = -100 + (i * 10);
+            scene.addActor(item, x, y);
+        }
+
+
+    }
+
+
+    @Override
+    public void sceneUpdating(@NotNull Scene scene) {
+        int windowHeight = scene.getGame().getWindowSetup().getHeight();
+        int windowWidth = scene.getGame().getWindowSetup().getWidth();
+
+        int xTextPos = windowWidth / 7;
+        int yTextPos = windowHeight - GameApplication.STATUS_LINE_OFFSET;
+
+        Ripley ripley = scene.getFirstActorByType(Ripley.class);
+        if (ripley != null) {
+
+            scene.getGame().getOverlay().drawText(
+                "| Energy: " + ripley.getEnergy(),
+                xTextPos, yTextPos
+            );
+
+            Backpack backpack = ripley.getBackpack();
+            if (backpack != null) {
+                scene.getGame().pushActorContainer(backpack);
+            }
+        }
+    }
+
+
 
 }
 

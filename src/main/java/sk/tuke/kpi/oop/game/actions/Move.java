@@ -62,9 +62,11 @@ public class Move<T extends Movable> implements Action<T> {
             started = true;
         }
 
-        float moveX = direction.getDx() * actor.getSpeed() * deltaTime;
-        float moveY = direction.getDy() * actor.getSpeed() * deltaTime;
+        float moveX = direction.getDx() * actor.getSpeed() ;
+        float moveY = direction.getDy() * actor.getSpeed() ;
         actor.setPosition((int) (actor.getPosX() + moveX), (int) (actor.getPosY() + moveY));
+
+
 
         elapsedTime += deltaTime;
 
