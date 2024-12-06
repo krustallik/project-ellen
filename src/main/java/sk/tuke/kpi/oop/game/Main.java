@@ -20,7 +20,7 @@ public class Main {
         // pouzijeme implementaciu rozhrania `Scene` triedou `World`
         Scene missionImpossible = new World("mission-impossible", "maps/mission-impossible.tmx", new MissionImpossible.Factory());
 
-        TrainingGameplay firstSteps = new TrainingGameplay();
+        MissionImpossible firstSteps = new MissionImpossible();
 
         missionImpossible.addListener(firstSteps);
 

@@ -1,7 +1,11 @@
 package sk.tuke.kpi.oop.game.items;
 
 import sk.tuke.kpi.gamelib.Actor;
+import sk.tuke.kpi.oop.game.characters.Ripley;
 
 public interface Usable<A extends Actor> {
     void useWith(A actor);
+
+    Class<A> getUsingActorClass();
 }
+

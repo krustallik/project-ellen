@@ -4,6 +4,8 @@ import sk.tuke.kpi.gamelib.actions.Action;
 import sk.tuke.kpi.oop.game.Direction;
 import sk.tuke.kpi.oop.game.Movable;
 
+import java.util.Map;
+
 public class Move<T extends Movable> implements Action<T> {
     private T actor;
     private final Direction direction;
@@ -62,11 +64,22 @@ public class Move<T extends Movable> implements Action<T> {
             started = true;
         }
 
-        float moveX = direction.getDx() * actor.getSpeed() ;
-        float moveY = direction.getDy() * actor.getSpeed() ;
-        actor.setPosition((int) (actor.getPosX() + moveX), (int) (actor.getPosY() + moveY));
+        float moveX = direction.getDx() * actor.getSpeed();
+        float moveY = direction.getDy() * actor.getSpeed();
+        int newX = (int) (actor.getPosX() + moveX);
+        int newY = (int) (actor.getPosY() + moveY);
 
+        int currentX = actor.getPosX();
+        int currentY = actor.getPosY();
 
+        actor.setPosition(newX, newY);
+
+        var map = actor.getScene().getMap();
+        if (!map.intersectsWithWall(actor)) {
+        }
+        else {
+            actor.setPosition(currentX, currentY);
+        }
 
         elapsedTime += deltaTime;
 
@@ -74,4 +87,5 @@ public class Move<T extends Movable> implements Action<T> {
             stop();
         }
     }
+
 }
