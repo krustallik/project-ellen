@@ -3,6 +3,7 @@ package sk.tuke.kpi.oop.game;
 import sk.tuke.kpi.gamelib.*;
 import sk.tuke.kpi.gamelib.backends.lwjgl.LwjglBackend;
 import sk.tuke.kpi.oop.game.scenarios.FirstSteps;
+import sk.tuke.kpi.oop.game.scenarios.MissionImpossible;
 import sk.tuke.kpi.oop.game.scenarios.TrainingGameplay;
 
 public class Main {
@@ -17,14 +18,14 @@ public class Main {
         game.getInput().onKeyPressed(Input.Key.ESCAPE, game::stop);
         // vytvorenie sceny pre hru
         // pouzijeme implementaciu rozhrania `Scene` triedou `World`
-        Scene scene = new World("world");
+        Scene missionImpossible = new World("mission-impossible", "maps/mission-impossible.tmx", new MissionImpossible.Factory());
 
         TrainingGameplay firstSteps = new TrainingGameplay();
 
-        scene.addListener(firstSteps);
+        missionImpossible.addListener(firstSteps);
 
         // pridanie sceny do hry
-        game.addScene(scene);
+        game.addScene(missionImpossible);
 
 
         // spustenie hry
