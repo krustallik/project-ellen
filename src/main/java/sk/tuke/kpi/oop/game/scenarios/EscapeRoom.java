@@ -106,8 +106,11 @@ public class EscapeRoom implements SceneListener {
             if (name.equalsIgnoreCase("ammo")) {
                 return new Ammo();
             }
-            if (name.equalsIgnoreCase("alien")) {
-                return new Alien( new RandomlyMoving(),100);
+            if (name.equalsIgnoreCase("alien") && type.equalsIgnoreCase("running")) {
+                return new Alien(100, new RandomlyMoving());
+            }
+            if (name.equalsIgnoreCase("alien") && type.equalsIgnoreCase("waiting1")) {
+                return new Alien();
             }
             if (name.equalsIgnoreCase("alien mother")) {
                 return new MotherAlien ( new RandomlyMoving());

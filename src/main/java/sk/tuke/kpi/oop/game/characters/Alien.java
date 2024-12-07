@@ -15,13 +15,19 @@ import sk.tuke.kpi.oop.game.behaviours.Behaviour;
 public class Alien extends AbstractActor implements Movable, Enemy, Alive {
     private static final String SPRITE_PATH = "sprites/alien.png";
     private final Health health;
-    private final Behaviour<? super Alien> behaviour;
+    private  Behaviour<? super Alien> behaviour;
 
-    public Alien(Behaviour<? super Alien> behaviour, int healthValue) {
+    public Alien(int healthValue,Behaviour<? super Alien> behaviour) {
         super("Alien");
         this.behaviour = behaviour;
         setAnimation(new Animation(SPRITE_PATH, 32, 32, 0.1f, Animation.PlayMode.LOOP_PINGPONG));
         this.health = new Health(healthValue);
+    }
+
+    public Alien() {
+        super("Alien");
+        setAnimation(new Animation(SPRITE_PATH, 32, 32, 0.1f, Animation.PlayMode.LOOP_PINGPONG));
+        this.health = new Health(100);
     }
 
     @Override
