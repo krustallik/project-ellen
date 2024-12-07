@@ -76,6 +76,7 @@ public class Move<T extends Movable> implements Action<T> {
         var map = actor.getScene().getMap();
         if (map.intersectsWithWall(actor)) {
             actor.setPosition(currentX, currentY);
+            actor.collidedWithWall();
         }
 
 
