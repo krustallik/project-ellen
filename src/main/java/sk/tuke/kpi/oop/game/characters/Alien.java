@@ -10,7 +10,7 @@ import sk.tuke.kpi.gamelib.framework.actions.Loop;
 import sk.tuke.kpi.gamelib.graphics.Animation;
 import sk.tuke.kpi.oop.game.Movable;
 import sk.tuke.kpi.oop.game.behaviours.Behaviour;
-
+//tdergregdrgdregererg
 public class Alien extends AbstractActor implements Movable, Enemy, Alive {
     private static final String SPRITE_PATH = "sprites/alien.png";
     private final Health health;
