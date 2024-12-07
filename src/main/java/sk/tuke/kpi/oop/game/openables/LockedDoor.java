@@ -1,13 +1,11 @@
 package sk.tuke.kpi.oop.game.openables;
 
-import sk.tuke.kpi.gamelib.graphics.Animation;
-
 public class LockedDoor extends Door {
     private boolean locked;
 
-    public LockedDoor() {
-        super();
-        this.locked = true;
+    public LockedDoor(String name, Orientation orientation) {
+        super(name, orientation);
+        this.locked = true; // Початково двері зачинені
     }
 
     public void lock() {
@@ -20,7 +18,6 @@ public class LockedDoor extends Door {
     public void unlock() {
         if (isLocked()) {
             locked = false;
-            open();
         }
     }
 
@@ -31,12 +28,12 @@ public class LockedDoor extends Door {
     @Override
     public void open() {
         if (!isLocked()) {
-            super.open();
+            super.open(); // Викликаємо метод відкриття з Door
         }
     }
 
     @Override
     public void close() {
-        super.close();
+        super.close(); // Викликаємо метод закриття з Door
     }
 }

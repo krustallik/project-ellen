@@ -3,10 +3,11 @@ package sk.tuke.kpi.oop.game.items;
 import sk.tuke.kpi.gamelib.Scene;
 import sk.tuke.kpi.gamelib.framework.AbstractActor;
 import sk.tuke.kpi.gamelib.graphics.Animation;
-import sk.tuke.kpi.oop.game.characters.Ripley;
+import sk.tuke.kpi.oop.game.characters.Armed;
+import sk.tuke.kpi.oop.game.weapons.Firearm;
 
-public class Ammo extends AbstractActor implements Usable<Ripley> {
-    private Animation animation;
+public class Ammo extends AbstractActor implements Usable<Armed> {
+    private final Animation animation;
 
     public Ammo() {
         this.animation = new Animation("sprites/ammo.png", 16, 16);
@@ -14,24 +15,21 @@ public class Ammo extends AbstractActor implements Usable<Ripley> {
     }
 
     @Override
-    public void useWith(Ripley ripley) {
-        if (ripley == null) return;
+    public void useWith(Armed armedActor) {
+        if (armedActor == null) return;
 
-        int currentAmmo = ripley.getAmmo();
-        int maxAmmo = 500;
+        Firearm firearm = armedActor.getFirearm();
+        if (firearm == null) return;
 
-        if (currentAmmo < maxAmmo) {
-            ripley.setAmmo(Math.min(currentAmmo + 50, maxAmmo));
-            Scene scene = this.getScene();
-            if (scene != null) {
-                scene.removeActor(this);
-            }
-        }
+
+        firearm.reload(50);
+        Scene scene = this.getScene();
+        assert scene != null;
+        scene.removeActor(this);
+
     }
-
     @Override
-    public Class<Ripley> getUsingActorClass() {
-        return Ripley.class;
+    public Class<Armed> getUsingActorClass() {
+        return Armed.class;
     }
-
 }

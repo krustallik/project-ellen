@@ -9,30 +9,46 @@ import sk.tuke.kpi.oop.game.Direction;
 import sk.tuke.kpi.oop.game.Keeper;
 import sk.tuke.kpi.oop.game.Movable;
 import sk.tuke.kpi.oop.game.items.Backpack;
+import sk.tuke.kpi.oop.game.weapons.Firearm;
+import sk.tuke.kpi.oop.game.weapons.Gun;
 
-public class Ripley extends AbstractActor implements Actor, Movable, Keeper {
+public class Ripley extends AbstractActor implements Alive, Movable, Keeper,Armed  {
+    private Firearm firearm;
 
-    public static final Topic<Ripley> RIPLEY_DIED = Topic.create("ripley died", Ripley.class); // Téma pre smrť Ripleyovej
-    private int speed;
+    public static final Topic<Ripley> RIPLEY_DIED = Topic.create("ripley died", Ripley.class);
     private int ammo;
     private Animation animation;
-    private int energy;
-    private Backpack backpack;
+    private final Backpack backpack;
+    private final Health health;
     private boolean isDead;
 
     public Ripley() {
         super("Ellen");
         animation = new Animation("sprites/player.png", 32, 32, 0.1f, Animation.PlayMode.LOOP_PINGPONG);
         setAnimation(animation);
-        speed = 2;
-        this.energy = 100;
-        this.isDead = false;
+        health = new Health(100);
         backpack = new Backpack("Ripley's backpack", 10);
+        isDead = false;
+        this.firearm = new Gun(6, 12);
+
+
+        health.onFatigued(() -> die());
     }
 
     @Override
     public int getSpeed() {
-        return speed;
+        return isDead ? 0 : 2;
+    }
+
+
+    @Override
+    public Firearm getFirearm() {
+        return firearm;
+    }
+
+    @Override
+    public void setFirearm(Firearm weapon) {
+        this.firearm = weapon;
     }
 
     @Override
@@ -52,18 +68,22 @@ public class Ripley extends AbstractActor implements Actor, Movable, Keeper {
         animation.stop();
     }
 
-    public int getEnergy() {
-        return energy;
+    public int getAmmo() {
+        return ammo;
     }
 
-    public void setEnergy(int energy) {
-        if (isDead) return;
+    public void setAmmo(int ammo) {
+        this.ammo = ammo;
+    }
 
-        this.energy = energy;
+    @Override
+    public Backpack getBackpack() {
+        return backpack;
+    }
 
-        if (this.energy <= 0) {
-            die();
-        }
+    @Override
+    public Health getHealth() {
+        return health;
     }
 
     private void die() {
@@ -76,20 +96,8 @@ public class Ripley extends AbstractActor implements Actor, Movable, Keeper {
 
         Scene scene = getScene();
         if (scene != null) {
+            scene.cancelActions(this);
             scene.getMessageBus().publish(RIPLEY_DIED, this);
         }
-    }
-
-    public int getAmmo() {
-        return ammo;
-    }
-
-    public void setAmmo(int ammo) {
-        this.ammo = ammo;
-    }
-
-    @Override
-    public Backpack getBackpack() {
-        return backpack;
     }
 }

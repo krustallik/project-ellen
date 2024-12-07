@@ -50,13 +50,12 @@ public class KeeperController implements KeyboardListener {
                 }
                 break;
             case B:
-                if (keeper.getBackpack() != null && keeper.getBackpack().peek() != null) {
-                    Collectible backpackItem = keeper.getBackpack().peek();
-                    if (backpackItem instanceof Usable<?>) {
-                        Usable<Actor> usableBackpackItem = (Usable<Actor>) backpackItem;
-                        new Use<>(usableBackpackItem).scheduleForIntersectingWith(keeper);
-                    }
+                if (keeper.getBackpack().peek() instanceof Usable) {
+                    Use<?> use=new Use<>((Usable<?>)keeper.getBackpack().peek());
+                    use.scheduleForIntersectingWith(keeper);
                 }
+
+                break;
 
             default:
                 break;

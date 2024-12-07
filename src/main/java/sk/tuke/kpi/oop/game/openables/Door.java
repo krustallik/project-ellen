@@ -9,23 +9,30 @@ import sk.tuke.kpi.gamelib.messages.Topic;
 import sk.tuke.kpi.oop.game.items.Usable;
 
 public class Door extends AbstractActor implements Openable, Usable<Actor> {
-    public static final Topic<Door> DOOR_OPENED = Topic.create("door opened", Door.class); // Téma pre otvorenie dverí
-    public static final Topic<Door> DOOR_CLOSED = Topic.create("door closed", Door.class); // Téma pre zatvorenie dverí
+    public static final Topic<Door> DOOR_OPENED = Topic.create("door opened", Door.class); // Topic for door opened
+    public static final Topic<Door> DOOR_CLOSED = Topic.create("door closed", Door.class); // Topic for door closed
 
     private boolean open;
-    private final Animation doorAnimation;
     private final MapTile[] tiles;
 
-    public Door() {
-        super();
-        this.open = false;
+    public enum Orientation {
+        HORIZONTAL, VERTICAL
+    }
 
-        this.doorAnimation = new Animation(
-            "sprites/vdoor.png",
-            16, 32, 0.1f,
-            Animation.PlayMode.ONCE_REVERSED
+    private Orientation orientation;
+
+
+
+    public Door(String name, Orientation orientation) {
+        super(name);
+        this.open = false;
+        this.orientation = orientation;
+
+        // Choose animation based on orientation
+        setAnimation(orientation == Orientation.VERTICAL
+            ? new Animation("sprites/vdoor.png", 16, 32, 0.1f, Animation.PlayMode.ONCE_REVERSED)
+            : new Animation("sprites/hdoor.png", 32, 16, 0.1f, Animation.PlayMode.ONCE_REVERSED)
         );
-        setAnimation(this.doorAnimation);
 
         this.tiles = new MapTile[2];
     }
@@ -35,12 +42,11 @@ public class Door extends AbstractActor implements Openable, Usable<Actor> {
         if (open) return;
 
         this.open = true;
-        this.doorAnimation.setPlayMode(Animation.PlayMode.ONCE);
-        this.doorAnimation.play();
+        getAnimation().setPlayMode(Animation.PlayMode.ONCE);
+        getAnimation().play();
 
         setTileType(MapTile.Type.CLEAR);
 
-        // Publikovanie správy o otvorení dverí
         Scene scene = getScene();
         if (scene != null) {
             scene.getMessageBus().publish(DOOR_OPENED, this);
@@ -52,12 +58,11 @@ public class Door extends AbstractActor implements Openable, Usable<Actor> {
         if (!open) return;
 
         this.open = false;
-        this.doorAnimation.setPlayMode(Animation.PlayMode.ONCE_REVERSED);
-        this.doorAnimation.play();
+        getAnimation().setPlayMode(Animation.PlayMode.ONCE_REVERSED);
+        getAnimation().play();
 
         setTileType(MapTile.Type.WALL);
 
-        // Publikovanie správy o zatvorení dverí
         Scene scene = getScene();
         if (scene != null) {
             scene.getMessageBus().publish(DOOR_CLOSED, this);
@@ -90,15 +95,20 @@ public class Door extends AbstractActor implements Openable, Usable<Actor> {
     public void addedToScene(Scene scene) {
         super.addedToScene(scene);
 
-        // Získanie mapy a dlaždíc pre dvere
+        // Determine map tiles for the door
         var map = scene.getMap();
         int tileX = getPosX() / 16;
         int tileY = getPosY() / 16;
 
-        tiles[0] = map.getTile(tileX, tileY);
-        tiles[1] = map.getTile(tileX, tileY + 1);
+        if (orientation == Orientation.VERTICAL) {
+            tiles[0] = map.getTile(tileX, tileY);
+            tiles[1] = map.getTile(tileX, tileY + 1);
+        } else { // HORIZONTAL
+            tiles[0] = map.getTile(tileX, tileY);
+            tiles[1] = map.getTile(tileX + 1, tileY);
+        }
 
-        // Východzí stav: dlaždice ako steny
+        // Initial state: set tiles as walls
         setTileType(MapTile.Type.WALL);
     }
 

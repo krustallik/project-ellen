@@ -59,4 +59,12 @@ public enum Direction {
         }
         return NONE;
     }
+
+    public static Direction fromAngle(float angle) {
+        if (angle == 0) return NORTH;
+        if (angle == 90) return WEST;
+        if (angle == 180) return SOUTH;
+        if (angle == 270) return EAST;
+        return NONE;
+    }
 }

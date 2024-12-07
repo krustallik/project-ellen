@@ -53,11 +53,11 @@ public class MissionImpossible implements SceneListener {
             });
 
             // Prihlásenie na odber správy Door.DOOR_OPENED
-            scene.getMessageBus().subscribe(Door.DOOR_OPENED, door -> {
-                if (door != null) {
-                    startEnergyDepletion(scene, ellen);
-                }
-            });
+//            scene.getMessageBus().subscribe(Door.DOOR_OPENED, door -> {
+//                if (door != null) {
+//                    startEnergyDepletion(scene, ellen);
+//                }
+//            });
         }
 
         scene.follow(ellen);
@@ -75,7 +75,7 @@ public class MissionImpossible implements SceneListener {
         if (ripley != null) {
 
             scene.getGame().getOverlay().drawText(
-                "| Energy: " + ripley.getEnergy(),
+                "| Energy: " + ripley.getHealth().getValue(),
                 xTextPos, yTextPos
             );
 
@@ -86,26 +86,26 @@ public class MissionImpossible implements SceneListener {
         }
     }
 
-    private void startEnergyDepletion(Scene scene, Ripley ripley) {
-        int depletionRate = 5;
-        int interval = 2000;
-        energyDepletionTimer = new Timer(true);
-        energyDepletionTimer.scheduleAtFixedRate(new TimerTask() {
-            @Override
-            public void run() {
-                if (ripley.getEnergy() > 0) {
-                    ripley.setEnergy(ripley.getEnergy() - depletionRate);
-
-                    if (ripley.getEnergy() <= 0) {
-                        ripley.setEnergy(0);
-                        energyDepletionTimer.cancel();
-                    }
-                } else {
-                    energyDepletionTimer.cancel();
-                }
-            }
-        }, interval, interval);
-    }
+//    private void startEnergyDepletion(Scene scene, Ripley ripley) {
+//        int depletionRate = 5;
+//        int interval = 2000;
+//        energyDepletionTimer = new Timer(true);
+//        energyDepletionTimer.scheduleAtFixedRate(new TimerTask() {
+//            @Override
+//            public void run() {
+//                if (ripley.getHealth().getValue() > 0) {
+//                    ripley.setEnergy(ripley.getEnergy() - depletionRate);
+//
+//                    if (ripley.getEnergy() <= 0) {
+//                        ripley.setEnergy(0);
+//                        energyDepletionTimer.cancel();
+//                    }
+//                } else {
+//                    energyDepletionTimer.cancel();
+//                }
+//            }
+//        }, interval, interval);
+//    }
 
 
     public static class Factory implements ActorFactory {
@@ -120,9 +120,9 @@ public class MissionImpossible implements SceneListener {
                 return new Energy();
             }
 
-            if (name.equalsIgnoreCase("door")) {
-                return new LockedDoor();
-            }
+//            if (name.equalsIgnoreCase("door")) {
+//                return new LockedDoor();
+//            }
             if (name.equalsIgnoreCase("access card")) {
                 return new AccessCard();
             }

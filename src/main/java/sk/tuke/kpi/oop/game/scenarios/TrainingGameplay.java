@@ -214,7 +214,7 @@ public class TrainingGameplay extends Scenario {
         if (ripley != null) {
 
             scene.getGame().getOverlay().drawText(
-                "| Energy: " + ripley.getEnergy(),
+                "| Energy: " + ripley.getHealth().getValue(),
                 xTextPos, yTextPos
             );
 

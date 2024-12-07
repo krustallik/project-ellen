@@ -2,6 +2,7 @@ package sk.tuke.kpi.oop.game;
 
 import sk.tuke.kpi.gamelib.*;
 import sk.tuke.kpi.gamelib.backends.lwjgl.LwjglBackend;
+import sk.tuke.kpi.oop.game.scenarios.EscapeRoom;
 import sk.tuke.kpi.oop.game.scenarios.FirstSteps;
 import sk.tuke.kpi.oop.game.scenarios.MissionImpossible;
 import sk.tuke.kpi.oop.game.scenarios.TrainingGameplay;
@@ -18,14 +19,14 @@ public class Main {
         game.getInput().onKeyPressed(Input.Key.ESCAPE, game::stop);
         // vytvorenie sceny pre hru
         // pouzijeme implementaciu rozhrania `Scene` triedou `World`
-        Scene missionImpossible = new World("mission-impossible", "maps/mission-impossible.tmx", new MissionImpossible.Factory());
+        Scene escapeRoom = new World("mission-impossible", "maps/escape-room.tmx", new EscapeRoom.Factory());
 
-        MissionImpossible firstSteps = new MissionImpossible();
+        EscapeRoom firstSteps = new EscapeRoom();
 
-        missionImpossible.addListener(firstSteps);
+        escapeRoom.addListener(firstSteps);
 
         // pridanie sceny do hry
-        game.addScene(missionImpossible);
+        game.addScene(escapeRoom);
 
 
         // spustenie hry
