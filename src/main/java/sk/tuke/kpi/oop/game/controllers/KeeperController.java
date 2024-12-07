@@ -52,15 +52,15 @@ public class KeeperController implements KeyboardListener {
 
     }
     private void handleTake() {
-        new Take().scheduleFor(keeper);
+        new Take<Keeper>().scheduleFor(keeper);
     }
 
     private void handleDrop() {
-        new Drop().scheduleFor(keeper);
+        new Drop<Keeper>().scheduleFor(keeper);
     }
 
     private void handleShift() {
-        new Shift().scheduleFor(keeper);
+        new Shift<Keeper>().scheduleFor(keeper);
     }
 
     private void handleUseNearby() {
