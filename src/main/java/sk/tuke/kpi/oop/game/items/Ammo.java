@@ -7,10 +7,9 @@ import sk.tuke.kpi.oop.game.characters.Armed;
 import sk.tuke.kpi.oop.game.weapons.Firearm;
 
 public class Ammo extends AbstractActor implements Usable<Armed> {
-    private final Animation animation;
 
     public Ammo() {
-        this.animation = new Animation("sprites/ammo.png", 16, 16);
+        Animation animation = new Animation("sprites/ammo.png", 16, 16);
         setAnimation(animation);
     }
 

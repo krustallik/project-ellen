@@ -2,7 +2,6 @@ package sk.tuke.kpi.oop.game.items;
 
 import sk.tuke.kpi.gamelib.graphics.Animation;
 import sk.tuke.kpi.oop.game.DefectiveLight;
-import sk.tuke.kpi.oop.game.Reactor;
 
 public class Wrench extends BreakableTool<DefectiveLight> implements Collectible {
 

@@ -6,10 +6,9 @@ import sk.tuke.kpi.gamelib.graphics.Animation;
 import sk.tuke.kpi.oop.game.characters.Alive;
 
 public class Energy extends AbstractActor implements Usable<Alive> {
-    private final Animation animation;
 
     public Energy() {
-        this.animation = new Animation("sprites/energy.png");
+        Animation animation = new Animation("sprites/energy.png");
         setAnimation(animation);
     }
 

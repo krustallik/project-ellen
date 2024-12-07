@@ -9,7 +9,6 @@ import sk.tuke.kpi.oop.game.actions.Drop;
 import sk.tuke.kpi.oop.game.actions.Shift;
 import sk.tuke.kpi.oop.game.actions.Take;
 import sk.tuke.kpi.oop.game.actions.Use;
-import sk.tuke.kpi.oop.game.items.Collectible;
 import sk.tuke.kpi.oop.game.items.Usable;
 
 public class KeeperController implements KeyboardListener {
@@ -27,38 +26,60 @@ public class KeeperController implements KeyboardListener {
 
         switch (key) {
             case ENTER:
-                new Take().scheduleFor(keeper);
+                handleTake();
                 break;
 
             case BACKSPACE:
-                new Drop().scheduleFor(keeper);
+                handleDrop();
                 break;
 
             case S:
-                new Shift().scheduleFor(keeper);
+                handleShift();
                 break;
+
             case U:
-                Actor usableActor = keeper.getScene().getActors().stream()
-                    .filter(actor -> actor instanceof Usable<?>)
-                    .filter(actor -> actor.intersects(keeper))
-                    .findFirst()
-                    .orElse(null);
-
-                if (usableActor != null) {
-                    Usable<?> usable = (Usable<?>) usableActor;
-                    new Use<>(usable).scheduleForIntersectingWith(keeper);
-                }
+                handleUseNearby();
                 break;
-            case B:
-                if (keeper.getBackpack().peek() instanceof Usable) {
-                    Use<?> use=new Use<>((Usable<?>)keeper.getBackpack().peek());
-                    use.scheduleForIntersectingWith(keeper);
-                }
 
+            case B:
+                handleUseBackpack();
                 break;
 
             default:
                 break;
+        }
+
+
+    }
+    private void handleTake() {
+        new Take().scheduleFor(keeper);
+    }
+
+    private void handleDrop() {
+        new Drop().scheduleFor(keeper);
+    }
+
+    private void handleShift() {
+        new Shift().scheduleFor(keeper);
+    }
+
+    private void handleUseNearby() {
+        Actor usableActor = keeper.getScene().getActors().stream()
+            .filter(actor -> actor instanceof Usable<?>)
+            .filter(actor -> actor.intersects(keeper))
+            .findFirst()
+            .orElse(null);
+
+        if (usableActor != null) {
+            Usable<?> usable = (Usable<?>) usableActor;
+            new Use<>(usable).scheduleForIntersectingWith(keeper);
+        }
+    }
+
+    private void handleUseBackpack() {
+        if (keeper.getBackpack().peek() instanceof Usable) {
+            Use<?> use = new Use<>((Usable<?>) keeper.getBackpack().peek());
+            use.scheduleForIntersectingWith(keeper);
         }
     }
 

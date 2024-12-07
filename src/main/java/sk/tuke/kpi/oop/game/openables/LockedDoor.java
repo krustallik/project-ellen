@@ -11,13 +11,13 @@ public class LockedDoor extends Door {
     public void lock() {
         if (!isLocked()) {
             locked = true;
-            close();
+            close(); // Закриваємо двері при блокуванні
         }
     }
 
     public void unlock() {
         if (isLocked()) {
-            locked = false;
+            locked = false; // Розблоковуємо двері
         }
     }
 
@@ -28,12 +28,7 @@ public class LockedDoor extends Door {
     @Override
     public void open() {
         if (!isLocked()) {
-            super.open(); // Викликаємо метод відкриття з Door
+            super.open(); // Викликаємо метод відкриття з Door, якщо двері розблоковані
         }
-    }
-
-    @Override
-    public void close() {
-        super.close(); // Викликаємо метод закриття з Door
     }
 }

@@ -7,12 +7,10 @@ import sk.tuke.kpi.gamelib.actions.ActionSequence;
 import sk.tuke.kpi.gamelib.actions.Wait;
 import sk.tuke.kpi.gamelib.framework.actions.Loop;
 import sk.tuke.kpi.oop.game.Direction;
-import sk.tuke.kpi.oop.game.Locker;
-import sk.tuke.kpi.oop.game.Ventilator;
 import sk.tuke.kpi.oop.game.actions.Move;
 import sk.tuke.kpi.oop.game.behaviours.RandomlyMoving;
 import sk.tuke.kpi.oop.game.characters.Alien;
-import sk.tuke.kpi.oop.game.characters.MotherAlien;
+//import sk.tuke.kpi.oop.game.characters.MotherAlien;
 import sk.tuke.kpi.oop.game.characters.Ripley;
 import sk.tuke.kpi.oop.game.controllers.KeeperController;
 import sk.tuke.kpi.oop.game.controllers.MovableController;
@@ -20,15 +18,12 @@ import sk.tuke.kpi.oop.game.controllers.ShooterController;
 import sk.tuke.kpi.oop.game.items.Ammo;
 import sk.tuke.kpi.oop.game.items.Backpack;
 import sk.tuke.kpi.oop.game.items.Energy;
-import sk.tuke.kpi.oop.game.openables.Door;
-import sk.tuke.kpi.oop.game.openables.LockedDoor;
+//import sk.tuke.kpi.oop.game.openables.Door;
 
 import java.util.Random;
-import java.util.Timer;
 
 public class EscapeRoom implements SceneListener {
-    private Disposable moveControllerDisposable;
-    private Disposable keeperControllerDisposable;
+
 
     @Override
     public void sceneCreated(@NotNull Scene scene) {
@@ -50,8 +45,8 @@ public class EscapeRoom implements SceneListener {
             KeeperController keeperController = new KeeperController(ellen);
             ShooterController shooterController = new ShooterController(ellen);
 
-            moveControllerDisposable = scene.getInput().registerListener(moveController);
-            keeperControllerDisposable = scene.getInput().registerListener(keeperController);
+            scene.getInput().registerListener(moveController);
+            scene.getInput().registerListener(keeperController);
             scene.getInput().registerListener(shooterController);
         }
 
@@ -109,19 +104,19 @@ public class EscapeRoom implements SceneListener {
             if (name.equalsIgnoreCase("alien") && type.equalsIgnoreCase("running")) {
                 return new Alien(100, new RandomlyMoving());
             }
-            if (name.equalsIgnoreCase("alien") && type.equalsIgnoreCase("waiting1")) {
-                return new Alien();
-            }
-            if (name.equalsIgnoreCase("alien mother")) {
-                return new MotherAlien ( new RandomlyMoving());
-            }
-            assert type != null;
-            if (type.equalsIgnoreCase("vertical")) {
-                return new Door(name, Door.Orientation.VERTICAL);
-            }
-            if (type.equalsIgnoreCase("horizontal")) {
-                return new Door(name, Door.Orientation.HORIZONTAL);
-            }
+//            if (name.equalsIgnoreCase("alien") && type.equalsIgnoreCase("waiting1")) {
+//                return new Alien();
+//            }
+//            if (name.equalsIgnoreCase("alien mother")) {
+//                return new MotherAlien ( new RandomlyMoving());
+//            }
+//            assert type != null;
+//            if (type.equalsIgnoreCase("vertical")) {
+//                return new Door(name, Door.Orientation.VERTICAL);
+//            }
+//            if (type.equalsIgnoreCase("horizontal")) {
+//                return new Door(name, Door.Orientation.HORIZONTAL);
+//            }
 
             return null;
         }

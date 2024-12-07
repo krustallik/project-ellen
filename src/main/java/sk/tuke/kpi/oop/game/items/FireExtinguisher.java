@@ -2,7 +2,6 @@ package sk.tuke.kpi.oop.game.items;
 
 import sk.tuke.kpi.gamelib.graphics.Animation;
 import sk.tuke.kpi.oop.game.Reactor;
-import sk.tuke.kpi.oop.game.characters.Ripley;
 
 public class FireExtinguisher extends BreakableTool<Reactor> implements Collectible {
 
