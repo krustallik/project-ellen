@@ -1,6 +1,5 @@
 package sk.tuke.kpi.oop.game.actions;
 
-import sk.tuke.kpi.gamelib.Actor;
 import sk.tuke.kpi.gamelib.Scene;
 import sk.tuke.kpi.gamelib.framework.actions.AbstractAction;
 import sk.tuke.kpi.oop.game.Direction;
@@ -20,7 +19,7 @@ public class Fire<A extends Armed> extends AbstractAction<A> {
         }
 
         Fireable bullet = armedActor.getFirearm().fire();
-        if (bullet == null || !(bullet instanceof Movable)) {
+        if (bullet == null) {
             setDone(true);
             return;
         }

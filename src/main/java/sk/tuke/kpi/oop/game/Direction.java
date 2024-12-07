@@ -28,16 +28,26 @@ public enum Direction {
     }
 
     public float getAngle() {
-        if (this == NONE) return -1;
-        if (this == NORTH) return 0;
-        if (this == NORTHEAST) return 315;
-        if (this == EAST) return 270;
-        if (this == SOUTHEAST) return 225;
-        if (this == SOUTH) return 180;
-        if (this == SOUTHWEST) return 135;
-        if (this == WEST) return 90;
-        if (this == NORTHWEST) return 45;
-        return -1;
+        switch (this) {
+            case NORTH:
+                return 0;
+            case NORTHEAST:
+                return 315;
+            case EAST:
+                return 270;
+            case SOUTHEAST:
+                return 225;
+            case SOUTH:
+                return 180;
+            case SOUTHWEST:
+                return 135;
+            case WEST:
+                return 90;
+            case NORTHWEST:
+                return 45;
+            default:
+                return -1;
+        }
     }
 
     public Direction combine(Direction other) {
@@ -53,16 +63,16 @@ public enum Direction {
     }
 
     public static Direction fromAngle(float angle) {
-        angle = (angle % 360 + 360) % 360;
+        float normalizedAngle = (angle % 360 + 360) % 360;
 
-        if (Math.abs(angle - 0) < 1e-5) return NORTH;
-        if (Math.abs(angle - 45) < 1e-5) return NORTHWEST;
-        if (Math.abs(angle - 90) < 1e-5) return WEST;
-        if (Math.abs(angle - 135) < 1e-5) return SOUTHWEST;
-        if (Math.abs(angle - 180) < 1e-5) return SOUTH;
-        if (Math.abs(angle - 225) < 1e-5) return SOUTHEAST;
-        if (Math.abs(angle - 270) < 1e-5) return EAST;
-        if (Math.abs(angle - 315) < 1e-5) return NORTHEAST;
+        if (Math.abs(normalizedAngle - 0) < 1e-5) return NORTH;
+        if (Math.abs(normalizedAngle - 45) < 1e-5) return NORTHWEST;
+        if (Math.abs(normalizedAngle - 90) < 1e-5) return WEST;
+        if (Math.abs(normalizedAngle - 135) < 1e-5) return SOUTHWEST;
+        if (Math.abs(normalizedAngle - 180) < 1e-5) return SOUTH;
+        if (Math.abs(normalizedAngle - 225) < 1e-5) return SOUTHEAST;
+        if (Math.abs(normalizedAngle - 270) < 1e-5) return EAST;
+        if (Math.abs(normalizedAngle - 315) < 1e-5) return NORTHEAST;
         return NONE;
     }
 }
