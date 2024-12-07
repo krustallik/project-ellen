@@ -36,9 +36,7 @@ public class SpawnPoint extends AbstractActor {
     private void spawnAlien() {
         Scene scene = getScene();
         if (scene == null || spawnedAliens >= maxAliens) {
-            if (spawningLoop != null) {
-                spawningLoop.dispose();
-            }
+            stopSpawning();
             return;
         }
 
@@ -55,14 +53,18 @@ public class SpawnPoint extends AbstractActor {
             scene.addActor(alien, getPosX(), getPosY());
             spawnedAliens++;
 
-            if (spawningLoop != null) {
-                spawningLoop.dispose();
-                new Wait<>(3).scheduleFor(this);
-                new Invoke<>(this::resumeSpawning).scheduleFor(this);
-            }
+            stopSpawning();
+            new Wait<>(3).scheduleFor(this);
+            new Invoke<>(this::resumeSpawning).scheduleFor(this);
         }
     }
 
+    private void stopSpawning() {
+        if (spawningLoop != null) {
+            spawningLoop.dispose();
+            spawningLoop = null;
+        }
+    }
 
     private void resumeSpawning() {
         if (spawningLoop == null) {

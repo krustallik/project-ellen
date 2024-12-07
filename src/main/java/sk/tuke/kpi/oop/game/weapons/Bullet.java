@@ -35,7 +35,6 @@ public class Bullet extends AbstractActor implements Movable, Fireable {
     public void startedMoving(Direction direction) {
         getAnimation().setRotation(direction.getAngle());
 
-        // Починаємо луп для перевірки зіткнень
         Scene scene = getScene();
         if (scene != null) {
             new Loop<>(new Invoke<>(this::checkCollision)).scheduleFor(this);
@@ -46,13 +45,11 @@ public class Bullet extends AbstractActor implements Movable, Fireable {
         Scene scene = getScene();
         if (scene == null) return;
 
-        // Перевірка на зіткнення зі стіною
         if (scene.getMap().intersectsWithWall(this)) {
             collidedWithWall();
             return;
         }
 
-        // Перевірка на зіткнення з Alive
         for (Actor actor : scene.getActors()) {
             if (actor instanceof Enemy && this.intersects(actor)) {
                 Alive aliveActor = (Alive) actor;

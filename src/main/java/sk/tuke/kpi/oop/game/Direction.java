@@ -28,32 +28,17 @@ public enum Direction {
     }
 
     public float getAngle() {
-        // Кодуємо напрямок як унікальне число
-        int directionCode = dx * 10 + dy;
-
-        switch (directionCode) {
-            case 1:   // NORTH (dx = 0, dy = 1)
-                return 0f;
-            case 10:  // EAST (dx = 1, dy = 0)
-                return 270f;
-            case -1:  // SOUTH (dx = 0, dy = -1)
-                return 180f;
-            case -10: // WEST (dx = -1, dy = 0)
-                return 90f;
-            case 11:  // NORTHEAST (dx = 1, dy = 1)
-                return 315f;
-            case 9:   // SOUTHEAST (dx = 1, dy = -1)
-                return 225f;
-            case -11: // SOUTHWEST (dx = -1, dy = -1)
-                return 135f;
-            case -9:  // NORTHWEST (dx = -1, dy = 1)
-                return 45f;
-            default:  // NONE or undefined
-                return -1f;
-        }
+        if (this == NONE) return -1;
+        if (this == NORTH) return 0;
+        if (this == NORTHEAST) return 315;
+        if (this == EAST) return 270;
+        if (this == SOUTHEAST) return 225;
+        if (this == SOUTH) return 180;
+        if (this == SOUTHWEST) return 135;
+        if (this == WEST) return 90;
+        if (this == NORTHWEST) return 45;
+        return -1;
     }
-
-
 
     public Direction combine(Direction other) {
         int combinedDx = this.dx + other.dx;
@@ -68,10 +53,16 @@ public enum Direction {
     }
 
     public static Direction fromAngle(float angle) {
-        if (angle == 0) return NORTH;
-        if (angle == 90) return WEST;
-        if (angle == 180) return SOUTH;
-        if (angle == 270) return EAST;
+        angle = (angle % 360 + 360) % 360;
+
+        if (Math.abs(angle - 0) < 1e-5) return NORTH;
+        if (Math.abs(angle - 45) < 1e-5) return NORTHWEST;
+        if (Math.abs(angle - 90) < 1e-5) return WEST;
+        if (Math.abs(angle - 135) < 1e-5) return SOUTHWEST;
+        if (Math.abs(angle - 180) < 1e-5) return SOUTH;
+        if (Math.abs(angle - 225) < 1e-5) return SOUTHEAST;
+        if (Math.abs(angle - 270) < 1e-5) return EAST;
+        if (Math.abs(angle - 315) < 1e-5) return NORTHEAST;
         return NONE;
     }
 }
