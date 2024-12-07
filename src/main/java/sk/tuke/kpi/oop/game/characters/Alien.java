@@ -47,7 +47,6 @@ public class Alien extends AbstractActor implements Movable, Enemy, Alive {
             behaviour.setUp(this);
         }
 
-        // Додавання дії на перевірку зіткнення
         new Loop<>(
             new ActionSequence<>(
                 new Invoke<>(this::checkAndDrainHealth),
@@ -55,6 +54,7 @@ public class Alien extends AbstractActor implements Movable, Enemy, Alive {
             )
         ).scheduleFor(this);
     }
+
 
     private void checkAndDrainHealth() {
         Scene scene = getScene();

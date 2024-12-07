@@ -8,17 +8,19 @@ import sk.tuke.kpi.oop.game.Movable;
 import sk.tuke.kpi.oop.game.weapons.Fireable;
 import sk.tuke.kpi.oop.game.characters.Armed;
 
-public class Fire extends AbstractAction<Armed> {
+public class Fire<A extends Armed> extends AbstractAction<A> {
+
+
     @Override
     public void execute(float deltaTime) {
-        Armed armedActor = getActor();
+        A armedActor = getActor();
         if (armedActor == null) {
             setDone(true);
             return;
         }
 
         Fireable bullet = armedActor.getFirearm().fire();
-        if (bullet == null) {
+        if (bullet == null || !(bullet instanceof Movable)) {
             setDone(true);
             return;
         }
@@ -29,11 +31,11 @@ public class Fire extends AbstractAction<Armed> {
             return;
         }
 
-        scene.addActor((Actor) bullet, armedActor.getPosX(), armedActor.getPosY());
+        scene.addActor((sk.tuke.kpi.gamelib.Actor) bullet, armedActor.getPosX(), armedActor.getPosY());
 
         Direction direction = Direction.fromAngle(armedActor.getAnimation().getRotation());
 
-        new sk.tuke.kpi.oop.game.actions.Move<>(direction, Float.MAX_VALUE).scheduleFor((Movable) bullet);
+        new Move<>(direction, Float.MAX_VALUE).scheduleFor((Movable) bullet);
 
         setDone(true);
     }

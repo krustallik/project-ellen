@@ -4,10 +4,10 @@ import sk.tuke.kpi.gamelib.framework.actions.AbstractAction;
 import sk.tuke.kpi.oop.game.Keeper;
 import sk.tuke.kpi.oop.game.items.Collectible;
 
-public class Drop extends AbstractAction<Keeper> {
+public class Drop<T extends Keeper> extends AbstractAction<T> {
     @Override
     public void execute(float deltaTime) {
-        Keeper keeper = getActor();
+        T keeper = getActor();
         if (keeper == null) {
             setDone(true);
             return;
