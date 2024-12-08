@@ -51,11 +51,15 @@ public enum Direction {
     }
 
     public Direction combine(Direction other) {
+        if (this == NONE) return other;
+        if (other == NONE) return this;
+
         int combinedDx = this.dx + other.dx;
         int combinedDy = this.dy + other.dy;
 
+        // Нормалізуємо результат до одного з відомих напрямків
         for (Direction direction : Direction.values()) {
-            if (direction.dx == combinedDx && direction.dy == combinedDy) {
+            if (direction.dx == Integer.signum(combinedDx) && direction.dy == Integer.signum(combinedDy)) {
                 return direction;
             }
         }
