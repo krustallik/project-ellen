@@ -16,10 +16,10 @@ public class ShooterController implements KeyboardListener {
 
     @Override
     public void keyPressed(Input.@NotNull Key key) {
-        if (key == Input.Key.SPACE) {
-            new Fire<Armed>().scheduleFor(armedActor);
+        if (key == Input.Key.SPACE && armedActor != null) {
+            new Fire<>().scheduleFor(armedActor);
         }
     }
-
-
 }
+
+
