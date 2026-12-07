@@ -1,8 +1,13 @@
-.idea/
 .gradle/
 build/
 out/
-
-.DS_Store
+.idea/
+.vscode/
+*.iml
+.env
+.env.*
+*.log
+*.hprof
+hs_err_pid*.log
 Thumbs.db
-
+.DS_Store
